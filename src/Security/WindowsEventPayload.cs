@@ -63,13 +63,12 @@ public sealed class WindowsEventPayload
                 throw new InvalidDataException("Expected a Windows event XML document.");
 
             var ns = root.Name.Namespace;
-            var fields =
-                root.Element(ns + "EventData")
-                    ?.Elements(ns + "Data")
-                    .Select(element => new WindowsEventField(
-                        (string?)element.Attribute("Name"),
-                        element.Value
-                    ))
+            var fields = root.Element(ns + "EventData")
+                ?.Elements(ns + "Data")
+                .Select(element => new WindowsEventField(
+                    (string?)element.Attribute("Name"),
+                    element.Value
+                ))
                 ?? Enumerable.Empty<WindowsEventField>();
 
             return new WindowsEventPayload(

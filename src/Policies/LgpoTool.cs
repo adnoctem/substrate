@@ -43,8 +43,7 @@ public sealed class LgpoTool
         if (timeout <= TimeSpan.Zero || timeout.TotalMilliseconds > int.MaxValue)
             throw new ArgumentOutOfRangeException(nameof(timeout));
 
-        var http =
-            client
+        var http = client
             ?? throw new InvalidOperationException("Supply an HTTP client for installation.");
         source = source ?? LgpoSource.Standalone;
         var executable = directory.Combine("LGPO.exe");
@@ -125,8 +124,7 @@ public sealed class LgpoTool
         if (timeout <= TimeSpan.Zero || timeout.TotalMilliseconds > int.MaxValue)
             throw new ArgumentOutOfRangeException(nameof(timeout));
 
-        var http =
-            client
+        var http = client
             ?? throw new InvalidOperationException(
                 "Supply an HTTP client for availability checks."
             );

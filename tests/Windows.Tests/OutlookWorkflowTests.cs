@@ -50,20 +50,16 @@ public sealed class OutlookWorkflowTests
         Assert.False(skipped.Process);
         Assert.False(skipped.Traverse);
         Assert.Equal("IncompleteIdentity:SuggestedContacts", skipped.Reason);
-        Assert.DoesNotContain(
-            plan,
-            item => item.RelativePath == @"Posteingang\Renamed contacts\NeverVisit"
+        Assert.DoesNotContain(plan, item =>
+            item.RelativePath == @"Posteingang\Renamed contacts\NeverVisit"
         );
-        Assert.Contains(
-            diagnostics,
-            item =>
-                item.Contains("SuggestedContacts")
-                && item.Contains(evidence)
-                && item.Contains(store.StoreID)
+        Assert.Contains(diagnostics, item =>
+            item.Contains("SuggestedContacts")
+            && item.Contains(evidence)
+            && item.Contains(store.StoreID)
         );
-        Assert.Contains(
-            diagnostics,
-            item => item.Contains("Skipped branch") && item.Contains(contacts.EntryID)
+        Assert.Contains(diagnostics, item =>
+            item.Contains("Skipped branch") && item.Contains(contacts.EntryID)
         );
         Assert.Equal(created, store.FolderCreations);
         Assert.Equal(0, store.ItemAccesses);
@@ -118,11 +114,9 @@ public sealed class OutlookWorkflowTests
             state,
             identities.Single(item => item.Kind == OutlookFolderKind.SuggestedContacts).State
         );
-        Assert.Contains(
-            diagnostics,
-            item =>
-                item.Kind == OutlookFolderKind.SuggestedContacts
-                && item.Evidence.Contains(hresult.ToString("X8"))
+        Assert.Contains(diagnostics, item =>
+            item.Kind == OutlookFolderKind.SuggestedContacts
+            && item.Evidence.Contains(hresult.ToString("X8"))
         );
         Assert.True(manager.GetFolderPlan(session, store.Root).Single().Process);
     }
@@ -191,9 +185,8 @@ public sealed class OutlookWorkflowTests
         Assert.True(
             manager.GetFolderPlan(session, store.Root, "Existing archive").Single().Process
         );
-        Assert.Contains(
-            manager.GetFolderPlan(session, store.Root, "", true),
-            item => item.EntryId == archive.EntryID && item.Process
+        Assert.Contains(manager.GetFolderPlan(session, store.Root, "", true), item =>
+            item.EntryId == archive.EntryID && item.Process
         );
         Assert.Throws<InvalidOperationException>(() =>
             manager.GetFolderPlan(session, store.Root, "Does not exist")
@@ -243,9 +236,8 @@ public sealed class OutlookWorkflowTests
             "IncompleteIdentity:Contacts",
             plan.Single(item => item.EntryId == contacts.EntryID).Reason
         );
-        Assert.Contains(
-            diagnostics,
-            item => item.Contains("Contacts") && item.Contains("0x80004004")
+        Assert.Contains(diagnostics, item =>
+            item.Contains("Contacts") && item.Contains("0x80004004")
         );
         store.PropertyAccessor.Properties[tag] = new byte[] { 0xAB, 0xCD };
         var identity = manager
@@ -297,9 +289,8 @@ public sealed class OutlookWorkflowTests
         );
         Assert.Equal("Posteingang", plan[0].RelativePath);
         Assert.True(plan[0].Process);
-        Assert.DoesNotContain(
-            plan,
-            item => item.RelativePath.EndsWith("NeverVisit", StringComparison.Ordinal)
+        Assert.DoesNotContain(plan, item =>
+            item.RelativePath.EndsWith("NeverVisit", StringComparison.Ordinal)
         );
         Assert.Equal(
             "SearchFolder",

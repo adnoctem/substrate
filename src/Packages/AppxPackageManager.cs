@@ -283,10 +283,9 @@ public sealed class AppxPackageManager
             source == AppxPackageSource.Installed
                 ? GetInstalled(allUsers, true, true, true, cancellationToken)
                 : GetProvisioned(cancellationToken);
-        var package =
-            inventory.SingleOrDefault(item =>
-                string.Equals(item.FullName, fullName, StringComparison.OrdinalIgnoreCase)
-            ) ?? throw new InvalidOperationException("The selected package is no longer present.");
+        var package = inventory.SingleOrDefault(item =>
+            string.Equals(item.FullName, fullName, StringComparison.OrdinalIgnoreCase)
+        ) ?? throw new InvalidOperationException("The selected package is no longer present.");
         var safety = AssessRemoval(package);
 
         if (safety.Protected && !allowProtected)

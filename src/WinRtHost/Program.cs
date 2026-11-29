@@ -217,8 +217,7 @@ internal static class Program
                 break;
             case "Reset":
                 RequireIdentity(request.Target);
-                var installed =
-                    packages.FindPackageForUser("", request.Target)
+                var installed = packages.FindPackageForUser("", request.Target)
                     ?? throw new InvalidOperationException(
                         "The package is not registered to the current user."
                     );

@@ -53,11 +53,10 @@ public sealed class PressReleaseDocxWriter
                             "The DOCX base must be a macro-free Word document, not a template or macro-enabled file."
                         );
 
-                    var main =
-                        document.MainDocumentPart
+                    var main = document.MainDocumentPart
                         ?? throw Invalid("The DOCX base has no main document part.");
-                    var body =
-                        main.Document?.Body ?? throw Invalid("The DOCX base has no document body.");
+                    var body = main.Document?.Body
+                        ?? throw Invalid("The DOCX base has no document body.");
 
                     Rebuild(body, main, release, pack, language);
                     document.Save();
@@ -111,8 +110,7 @@ public sealed class PressReleaseDocxWriter
 
         foreach (var element in body.Descendants<SdtBlock>())
         {
-            var tag =
-                WordContentReader.Tag(element)
+            var tag = WordContentReader.Tag(element)
                 ?? throw Invalid("Every content control in the DOCX base must have a tag.");
 
             if (!known.Contains(tag))

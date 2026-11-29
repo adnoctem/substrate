@@ -217,8 +217,7 @@ internal sealed class WordNumbering
 
         var overrides = instance.Elements<LevelOverride>().ToArray();
         var levelOverride = overrides.FirstOrDefault(item => item.LevelIndex?.Value == level);
-        var properties =
-            levelOverride?.Level
+        var properties = levelOverride?.Level
             ?? definition.Elements<Level>().FirstOrDefault(item => item.LevelIndex?.Value == level);
         var format = properties?.NumberingFormat?.Val?.InnerText ?? "decimal";
         ListKind? kind =
@@ -238,8 +237,7 @@ internal sealed class WordNumbering
                 )
                     state[index] = null;
 
-        var start =
-            levelOverride?.StartOverrideNumberingValue?.Val?.Value
+        var start = levelOverride?.StartOverrideNumberingValue?.Val?.Value
             ?? properties?.StartNumberingValue?.Val?.Value
             ?? 0;
         state[level] = state[level] is int current ? current + 1 : start;

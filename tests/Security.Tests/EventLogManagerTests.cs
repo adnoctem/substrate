@@ -48,9 +48,8 @@ public sealed class EventLogManagerTests
             );
             await manager.ExportAsync(query, file);
             Assert.True(File.Exists(file.Value));
-            Assert.Contains(
-                manager.Read(new WindowsEventQuery(file)),
-                record => record.RecordId == first.RecordId
+            Assert.Contains(manager.Read(new WindowsEventQuery(file)), record =>
+                record.RecordId == first.RecordId
             );
             Assert.Throws<IOException>(() => manager.Export(query, file));
 

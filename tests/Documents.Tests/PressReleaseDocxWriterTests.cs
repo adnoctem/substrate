@@ -110,9 +110,8 @@ public sealed class PressReleaseDocxWriterTests
 
             Assert.Empty(body.Descendants<SdtBlock>());
             Assert.Empty(body.Descendants<SdtRun>());
-            Assert.Contains(
-                main.HyperlinkRelationships,
-                item => item.Uri.AbsoluteUri == "https://video.example/?a=1&b=2"
+            Assert.Contains(main.HyperlinkRelationships, item =>
+                item.Uri.AbsoluteUri == "https://video.example/?a=1&b=2"
             );
             Assert.NotEmpty(
                 main.NumberingDefinitionsPart!.Numbering!.Elements<NumberingInstance>()

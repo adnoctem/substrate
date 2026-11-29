@@ -30,13 +30,12 @@ public sealed class GetErrorTranslationCommand : PSCmdlet
 
         if (ParameterSetName == "Code")
         {
-            var text =
-                Convert
-                    .ToString(
-                        Code is PSObject wrapped ? wrapped.BaseObject : Code,
-                        CultureInfo.InvariantCulture
-                    )
-                    ?.Trim()
+            var text = Convert
+                .ToString(
+                    Code is PSObject wrapped ? wrapped.BaseObject : Code,
+                    CultureInfo.InvariantCulture
+                )
+                ?.Trim()
                 ?? "";
 
             if (!ErrorTranslator.TryParseCode(text, out var code))

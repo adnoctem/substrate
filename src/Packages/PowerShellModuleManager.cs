@@ -299,9 +299,8 @@ public sealed class PowerShellModuleManager
 
             using (var data = new MemoryStream(Encoding.UTF8.GetBytes(json)))
             {
-                var records =
-                    (ManifestEntry[]?)
-                        new DataContractJsonSerializer(typeof(ManifestEntry[])).ReadObject(data)
+                var records = (ManifestEntry[]?)
+                    new DataContractJsonSerializer(typeof(ManifestEntry[])).ReadObject(data)
                     ?? Array.Empty<ManifestEntry>();
 
                 return Array.AsReadOnly(

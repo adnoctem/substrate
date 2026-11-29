@@ -70,8 +70,8 @@ internal sealed class LegacyNetworkAdapter
                 return ReadMACAddress() ?? Missing("No MAC address found");
             case "Get-DefaultGateway":
                 return Gateways.FirstOrDefault(value =>
-                        value != null && value.Contains(":") == ipv6
-                    ) ?? Missing("No " + (ipv6 ? "IPv6" : "IPv4") + " default gateway found");
+                    value != null && value.Contains(":") == ipv6
+                ) ?? Missing("No " + (ipv6 ? "IPv6" : "IPv4") + " default gateway found");
             case "Get-DNSServer":
                 var servers = DnsServers
                     .Where(value => value != null && value.Contains(":") == ipv6)

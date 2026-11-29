@@ -70,15 +70,12 @@ public sealed class LoggingAndErrorTests
             .ToString()
             .Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
         Assert.Equal(50, lines.Length);
-        Assert.All(
-            lines,
-            line =>
-            {
-                Assert.Contains("quoted\\\"\\u000amessage", line);
-                Assert.Contains("\"key\":\"old\"", line);
-                Assert.EndsWith("}}", line);
-            }
-        );
+        Assert.All(lines, line =>
+        {
+            Assert.Contains("quoted\\\"\\u000amessage", line);
+            Assert.Contains("\"key\":\"old\"", line);
+            Assert.EndsWith("}}", line);
+        });
         writer.Write("still open");
     }
 

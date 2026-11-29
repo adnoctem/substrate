@@ -45,8 +45,7 @@ public sealed class SetRegistryOwnerCommand : SystemCommand
 
         using var identity = WindowsIdentity.GetCurrent();
 
-        var owner =
-            SID
+        var owner = SID
             ?? identity.User
             ?? throw new InvalidOperationException("The current identity has no SID.");
         var path = RegistryPath.Parse(Hive + "\\" + Key);

@@ -201,9 +201,8 @@ public sealed class OfflineDomainJoinManager
                 }
 
                 using (token)
-                    return WindowsIdentity.RunImpersonated(
-                        token,
-                        () => Provision(request, cancellationToken)
+                    return WindowsIdentity.RunImpersonated(token, () =>
+                        Provision(request, cancellationToken)
                     );
             }
             finally

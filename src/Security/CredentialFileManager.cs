@@ -87,8 +87,7 @@ public sealed class CredentialFileManager
         {
             using var identity = WindowsIdentity.GetCurrent();
 
-            var sid =
-                identity.User
+            var sid = identity.User
                 ?? throw new InvalidOperationException("The current identity has no SID.");
             var descriptor = FileSecurityDescriptor.FromSddl(
                 "O:" + sid.Value + "D:P(A;;FA;;;" + sid.Value + ")"

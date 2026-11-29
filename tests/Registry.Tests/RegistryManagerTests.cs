@@ -132,11 +132,8 @@ public sealed class RegistryManagerTests
             Assert.Equal(2, manager.EnumerateKeys(fixture.Root, 1).Count());
             var matches = await manager.SearchAsync(fixture.Root, "alpha");
             Assert.Equal(2, matches.Count);
-            Assert.Contains(
-                matches,
-                m =>
-                    m.Matched
-                    == (RegistrySearchTargets.ValueNames | RegistrySearchTargets.ValueData)
+            Assert.Contains(matches, m =>
+                m.Matched == (RegistrySearchTargets.ValueNames | RegistrySearchTargets.ValueData)
             );
             Assert.Single(
                 manager.Search(
@@ -214,19 +211,15 @@ public sealed class RegistryManagerTests
     public void ReusableSurfaceContainsNoCompatibilityOrHostContracts()
     {
         var assembly = typeof(RegistryManager).Assembly;
-        Assert.DoesNotContain(
-            assembly.GetExportedTypes(),
-            type => type.Namespace!.Contains("Compatibility")
+        Assert.DoesNotContain(assembly.GetExportedTypes(), type =>
+            type.Namespace!.Contains("Compatibility")
         );
-        Assert.DoesNotContain(
-            assembly.GetReferencedAssemblies(),
-            reference =>
-                reference.Name!.Contains("PowerShell")
-                || reference.Name.Contains("Management.Automation")
+        Assert.DoesNotContain(assembly.GetReferencedAssemblies(), reference =>
+            reference.Name!.Contains("PowerShell")
+            || reference.Name.Contains("Management.Automation")
         );
-        Assert.DoesNotContain(
-            assembly.GetExportedTypes().SelectMany(t => t.GetMethods()),
-            method => method.Name == "get_ProviderPath"
+        Assert.DoesNotContain(assembly.GetExportedTypes().SelectMany(t => t.GetMethods()), method =>
+            method.Name == "get_ProviderPath"
         );
         Assert.Throws<ArgumentException>(() => new RegistryManager(machineName: @"\\host"));
         var remote = new RegistryManager(RegistryView.Registry64, "synthetic.invalid");

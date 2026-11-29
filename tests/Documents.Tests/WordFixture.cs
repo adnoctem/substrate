@@ -110,115 +110,88 @@ internal sealed class WordFixture
                 fixture.Add(
                     Paragraph(Run("Logo row is decoration")).Let(p => p.RemoveAllChildren())
                 );
-                Add(
-                    PressReleaseTags.Headline,
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.Headline,
-                            Paragraph(Run("Synthetic Headline"))
-                        )
+                Add(PressReleaseTags.Headline, () =>
+                    fixture.Block(PressReleaseTags.Headline, Paragraph(Run("Synthetic Headline")))
                 );
-                Add(
-                    PressReleaseTags.Dateline,
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.Dateline,
-                            Paragraph(Run("Sampletown, November 2026"))
-                        )
+                Add(PressReleaseTags.Dateline, () =>
+                    fixture.Block(
+                        PressReleaseTags.Dateline,
+                        Paragraph(Run("Sampletown, November 2026"))
+                    )
                 );
-                Add(
-                    PressReleaseTags.Body,
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.Body,
-                            Paragraph(
-                                Run("First paragraph with "),
-                                Run("bold", bold: true),
-                                Run(" text.")
-                            ),
-                            Paragraph(Run("Second paragraph."))
-                        )
+                Add(PressReleaseTags.Body, () =>
+                    fixture.Block(
+                        PressReleaseTags.Body,
+                        Paragraph(
+                            Run("First paragraph with "),
+                            Run("bold", bold: true),
+                            Run(" text.")
+                        ),
+                        Paragraph(Run("Second paragraph."))
+                    )
                 );
-                Add(
-                    PressReleaseTags.Specifications,
-                    () =>
+                Add(PressReleaseTags.Specifications, () =>
+                    fixture.Block(
+                        PressReleaseTags.Specifications,
                         fixture.Block(
-                            PressReleaseTags.Specifications,
-                            fixture.Block(
-                                PressReleaseTags.SpecificationsHeading,
-                                Paragraph(Run("Technical data"))
-                            ),
-                            fixture.Block(
-                                PressReleaseTags.SpecificationsTable,
-                                Table(new[] { "Size:", "275/70 R18" }, new[] { "Weight:", "20 kg" })
+                            PressReleaseTags.SpecificationsHeading,
+                            Paragraph(Run("Technical data"))
+                        ),
+                        fixture.Block(
+                            PressReleaseTags.SpecificationsTable,
+                            Table(new[] { "Size:", "275/70 R18" }, new[] { "Weight:", "20 kg" })
+                        )
+                    )
+                );
+                Add(PressReleaseTags.FactBox, () =>
+                    fixture.Block(
+                        PressReleaseTags.FactBox,
+                        fixture.Block(PressReleaseTags.FactBoxHeading, Paragraph(Run("Fact box"))),
+                        fixture.Block(PressReleaseTags.FactBoxBody, Paragraph(Run("Fact.")))
+                    )
+                );
+                Add(PressReleaseTags.Media, () =>
+                    fixture.Block(
+                        PressReleaseTags.Media,
+                        Paragraph(
+                            Run("Video:", bold: true),
+                            new Run(new Break()),
+                            fixture.Link(
+                                "https://video.example/watch?v=abc",
+                                Run("https://video.example/watch?v=abc")
                             )
                         )
+                    )
                 );
-                Add(
-                    PressReleaseTags.FactBox,
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.FactBox,
-                            fixture.Block(
-                                PressReleaseTags.FactBoxHeading,
-                                Paragraph(Run("Fact box"))
-                            ),
-                            fixture.Block(PressReleaseTags.FactBoxBody, Paragraph(Run("Fact.")))
-                        )
+                Add(PressReleaseTags.CompanyDescription("example"), () =>
+                    fixture.Block(
+                        PressReleaseTags.CompanyDescription("example"),
+                        Paragraph(Run("About Example:", bold: true), Run(" Example text."))
+                    )
                 );
-                Add(
-                    PressReleaseTags.Media,
-                    () =>
+                Add(PressReleaseTags.Editorial, () =>
+                    fixture.Block(
+                        PressReleaseTags.Editorial,
+                        Paragraph(Run("Free for editorial use."))
+                    )
+                );
+                Add(PressReleaseTags.Contact, () =>
+                    fixture.Block(
+                        PressReleaseTags.Contact,
                         fixture.Block(
-                            PressReleaseTags.Media,
+                            PressReleaseTags.ContactHeading,
+                            Paragraph(Run("Media contact:"))
+                        ),
+                        fixture.Block(
+                            PressReleaseTags.ContactDetails,
                             Paragraph(
-                                Run("Video:", bold: true),
+                                Run("Alex Example", bold: true),
+                                Run(", Press Office"),
                                 new Run(new Break()),
-                                fixture.Link(
-                                    "https://video.example/watch?v=abc",
-                                    Run("https://video.example/watch?v=abc")
-                                )
+                                fixture.Link("mailto:press@example.com", Run("press@example.com"))
                             )
                         )
-                );
-                Add(
-                    PressReleaseTags.CompanyDescription("example"),
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.CompanyDescription("example"),
-                            Paragraph(Run("About Example:", bold: true), Run(" Example text."))
-                        )
-                );
-                Add(
-                    PressReleaseTags.Editorial,
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.Editorial,
-                            Paragraph(Run("Free for editorial use."))
-                        )
-                );
-                Add(
-                    PressReleaseTags.Contact,
-                    () =>
-                        fixture.Block(
-                            PressReleaseTags.Contact,
-                            fixture.Block(
-                                PressReleaseTags.ContactHeading,
-                                Paragraph(Run("Media contact:"))
-                            ),
-                            fixture.Block(
-                                PressReleaseTags.ContactDetails,
-                                Paragraph(
-                                    Run("Alex Example", bold: true),
-                                    Run(", Press Office"),
-                                    new Run(new Break()),
-                                    fixture.Link(
-                                        "mailto:press@example.com",
-                                        Run("press@example.com")
-                                    )
-                                )
-                            )
-                        )
+                    )
                 );
                 extra?.Invoke(fixture);
             },

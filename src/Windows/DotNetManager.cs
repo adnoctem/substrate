@@ -93,8 +93,8 @@ public sealed class DotNetManager
     public DotNetManager(RegistryManager? registry = null, RegistryPath? frameworkRoot = null)
     {
         this.registry = registry ?? new RegistryManager();
-        FrameworkRoot =
-            frameworkRoot ?? RegistryPath.Parse(@"HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP");
+        FrameworkRoot = frameworkRoot
+            ?? RegistryPath.Parse(@"HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP");
     }
 
     /// <summary>Reads descendants of the configured NDP root, retaining raw fields and their registry kinds. Missing roots produce an empty inventory.</summary>

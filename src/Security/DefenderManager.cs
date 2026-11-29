@@ -179,10 +179,8 @@ public sealed class DefenderManager
         if (string.IsNullOrWhiteSpace(threatName))
             throw new ArgumentException("A threat name is required.", nameof(threatName));
 
-        var encoded = Regex.Replace(
-            WebUtility.UrlEncode(threatName),
-            "%[0-9A-F]{2}",
-            match => match.Value.ToLowerInvariant()
+        var encoded = Regex.Replace(WebUtility.UrlEncode(threatName), "%[0-9A-F]{2}", match =>
+            match.Value.ToLowerInvariant()
         );
 
         return "https://www.microsoft.com/en-us/wdsi/threats/threat/" + encoded;
