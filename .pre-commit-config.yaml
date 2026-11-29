@@ -4,6 +4,8 @@ repos:
     hooks:
       - id: check-yaml
       - id: end-of-file-fixer
+        # NuGet writes lock files without a final newline; keep its output byte-for-byte so Renovate's lock updates pass.
+        exclude: packages\.lock\.json$
       - id: trailing-whitespace
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
