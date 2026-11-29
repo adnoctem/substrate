@@ -61,7 +61,7 @@ jobs:
           if (-not $env:PSGALLERY_API_KEY) { throw 'Set PSGALLERY_TOKEN in Actions secrets accessible to this repository.' }
 
       - name: Set up .NET
-        uses: actions/setup-dotnet@d4c94342e560b34958eacfc5d055d21461ed1c5d # v5.0.0
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           global-json-file: global.json
 
