@@ -57,6 +57,17 @@ public static class NativeProcess
                 Console.WriteLine("finished");
 
                 return 0;
+            case "gated-wait":
+                // Finishes only after the test releases it, so the test controls when the child exits.
+                SignalReady(args);
+
+                using (var release = EventWaitHandle.OpenExisting(args[2]))
+                    if (!release.WaitOne(TimeSpan.FromSeconds(30)))
+                        return 3;
+
+                Console.WriteLine("finished");
+
+                return 0;
             case "environment":
                 Console.WriteLine(Environment.CurrentDirectory);
                 Console.WriteLine(Environment.GetEnvironmentVariable("SUBSTRATE_SYNTHETIC_VALUE"));

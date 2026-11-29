@@ -135,6 +135,9 @@ public sealed class ProcessManager
                     await Task.Delay(25).ConfigureAwait(false);
                 }
 
+                // The child can exit between polls; keep a stop request that arrived before its exit was observed.
+                cancelled |= cancellationToken.IsCancellationRequested;
+
                 await DrainAsync(streams, request.CleanupTimeout).ConfigureAwait(false);
 
                 return new ProcessResult(

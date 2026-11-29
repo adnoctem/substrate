@@ -163,14 +163,16 @@ public sealed class ProcessManagerTests
     public async Task WaitForExitRecordsCancellationWithoutInterruptingOwnedWork()
     {
         var eventName = @"Local\Substrate.ProcessTests." + Guid.NewGuid().ToString("N");
+        var releaseName = eventName + ".Release";
 
         using (var ready = new EventWaitHandle(false, EventResetMode.ManualReset, eventName))
+        using (var release = new EventWaitHandle(false, EventResetMode.ManualReset, releaseName))
         using (var cancellation = new CancellationTokenSource())
         {
             var running = new ProcessManager().RunAsync(
                 new ProcessRequest(
                     Executable,
-                    new[] { "short-wait", eventName },
+                    new[] { "gated-wait", eventName, releaseName },
                     stopBehavior: ProcessStopBehavior.WaitForExit
                 ),
                 cancellation.Token
@@ -185,7 +187,9 @@ public sealed class ProcessManagerTests
             }
             finally
             {
+                // Cancel while the child is still running, then let it finish on its own.
                 cancellation.Cancel();
+                release.Set();
             }
 
             var result = await running;
