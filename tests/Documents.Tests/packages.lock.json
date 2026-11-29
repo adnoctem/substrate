@@ -124,14 +124,14 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.documents": {
+      "AdNoctem.Substrate.Documents": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )"
         }
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       }
     },
@@ -262,14 +262,14 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.documents": {
+      "AdNoctem.Substrate.Documents": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "DocumentFormat.OpenXml": "[3.5.1, )"
         }
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       }
     }

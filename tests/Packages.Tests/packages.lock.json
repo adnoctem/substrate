@@ -111,13 +111,13 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       },
-      "adnoctem.substrate.packages": {
+      "AdNoctem.Substrate.Packages": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
@@ -125,7 +125,7 @@
           "AdNoctem.Substrate.Registry": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.registry": {
+      "AdNoctem.Substrate.Registry": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
@@ -239,13 +239,13 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       },
-      "adnoctem.substrate.packages": {
+      "AdNoctem.Substrate.Packages": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
@@ -253,7 +253,7 @@
           "AdNoctem.Substrate.Registry": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.registry": {
+      "AdNoctem.Substrate.Registry": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",

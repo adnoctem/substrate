@@ -111,7 +111,7 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       }
     },
@@ -221,7 +221,7 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       }
     }

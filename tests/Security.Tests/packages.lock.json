@@ -130,41 +130,41 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       },
-      "adnoctem.substrate.interop": {
+      "AdNoctem.Substrate.Interop": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Registry": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       },
-      "adnoctem.substrate.registry": {
+      "AdNoctem.Substrate.Registry": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
           "AdNoctem.Substrate.IO": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.security": {
+      "AdNoctem.Substrate.Security": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Windows": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.windows": {
+      "AdNoctem.Substrate.Windows": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Management.Infrastructure": "[3.0.0, )",
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Interop": "[0.1.0, )",
-          "AdNoctem.Substrate.Registry": "[0.1.0, )"
+          "AdNoctem.Substrate.Registry": "[0.1.0, )",
+          "Microsoft.Management.Infrastructure": "[3.0.0, )"
         }
       }
     },
@@ -353,27 +353,27 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       },
-      "adnoctem.substrate.interop": {
+      "AdNoctem.Substrate.Interop": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Registry": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       },
-      "adnoctem.substrate.registry": {
+      "AdNoctem.Substrate.Registry": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
           "AdNoctem.Substrate.IO": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.security": {
+      "AdNoctem.Substrate.Security": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
@@ -383,14 +383,14 @@
           "System.Drawing.Common": "[5.0.3, )"
         }
       },
-      "adnoctem.substrate.windows": {
+      "AdNoctem.Substrate.Windows": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Management.Infrastructure": "[3.0.0, )",
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Interop": "[0.1.0, )",
-          "AdNoctem.Substrate.Registry": "[0.1.0, )"
+          "AdNoctem.Substrate.Registry": "[0.1.0, )",
+          "Microsoft.Management.Infrastructure": "[3.0.0, )"
         }
       }
     }

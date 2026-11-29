@@ -130,28 +130,28 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       },
-      "adnoctem.substrate.interop": {
+      "AdNoctem.Substrate.Interop": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Registry": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       },
-      "adnoctem.substrate.networking": {
+      "AdNoctem.Substrate.Networking": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Management.Infrastructure": "[3.0.0, )",
           "AdNoctem.Substrate.IO": "[0.1.0, )",
-          "AdNoctem.Substrate.Interop": "[0.1.0, )"
+          "AdNoctem.Substrate.Interop": "[0.1.0, )",
+          "Microsoft.Management.Infrastructure": "[3.0.0, )"
         }
       },
-      "adnoctem.substrate.policies": {
+      "AdNoctem.Substrate.Policies": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
@@ -159,7 +159,7 @@
           "AdNoctem.Substrate.Networking": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.registry": {
+      "AdNoctem.Substrate.Registry": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
@@ -292,28 +292,28 @@
           "xunit.extensibility.core": "[2.9.3]"
         }
       },
-      "adnoctem.substrate.diagnostics": {
+      "AdNoctem.Substrate.Diagnostics": {
         "type": "Project"
       },
-      "adnoctem.substrate.interop": {
+      "AdNoctem.Substrate.Interop": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.IO": "[0.1.0, )",
           "AdNoctem.Substrate.Registry": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.io": {
+      "AdNoctem.Substrate.IO": {
         "type": "Project"
       },
-      "adnoctem.substrate.networking": {
+      "AdNoctem.Substrate.Networking": {
         "type": "Project",
         "dependencies": {
-          "Microsoft.Management.Infrastructure": "[3.0.0, )",
           "AdNoctem.Substrate.IO": "[0.1.0, )",
-          "AdNoctem.Substrate.Interop": "[0.1.0, )"
+          "AdNoctem.Substrate.Interop": "[0.1.0, )",
+          "Microsoft.Management.Infrastructure": "[3.0.0, )"
         }
       },
-      "adnoctem.substrate.policies": {
+      "AdNoctem.Substrate.Policies": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",
@@ -321,7 +321,7 @@
           "AdNoctem.Substrate.Networking": "[0.1.0, )"
         }
       },
-      "adnoctem.substrate.registry": {
+      "AdNoctem.Substrate.Registry": {
         "type": "Project",
         "dependencies": {
           "AdNoctem.Substrate.Diagnostics": "[0.1.0, )",

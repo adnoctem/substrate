@@ -3,6 +3,8 @@
     <TargetFrameworks />
     <TargetFramework>net48</TargetFramework>
     <OutputType>Exe</OutputType>
+    <!-- The SDK infers this only on Windows; state it so lock files restore identically elsewhere. -->
+    <RuntimeIdentifiers>win-x86</RuntimeIdentifiers>
     <AssemblyName>ProcessHost</AssemblyName>
     <IsTestProject>false</IsTestProject>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
