@@ -66,6 +66,11 @@
       "description": "semantic-release 26 requires Node.js 26.13 or later, but semantic-release-action runs on node24.",
       "matchDepNames": ["semantic-release"],
       "allowedVersions": "<26"
+    },
+    {
+      "description": "xunit.runner.visualstudio 4 targets xUnit.net v3 test projects; keep 3.x until the tests move from xunit v2.",
+      "matchPackageNames": ["xunit.runner.visualstudio"],
+      "allowedVersions": "<4"
     }
   ]
 }
