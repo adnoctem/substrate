@@ -11,6 +11,11 @@
   "semanticCommitScope": "config",
   "packageRules": [
     {
+      "description": "config:recommended sets chore through a package rule; dependency updates are build changes here.",
+      "matchPackageNames": ["*"],
+      "semanticCommitType": "build"
+    },
+    {
       "description": "Workflow actions, runners and tool versions set in workflows.",
       "matchManagers": ["github-actions"],
       "semanticCommitType": "ci"
