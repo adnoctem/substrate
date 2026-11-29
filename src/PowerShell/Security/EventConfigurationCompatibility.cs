@@ -118,8 +118,7 @@ public static class EventConfigurationCompatibility
         if (value == null)
             throw new ArgumentNullException(nameof(value));
 
-        var method =
-            value.Methods["ToXml"]
+        var method = value.Methods["ToXml"]
             ?? throw new ArgumentException(
                 "An event with a ToXml method is required.",
                 nameof(value)

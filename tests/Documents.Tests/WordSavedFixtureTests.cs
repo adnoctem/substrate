@@ -35,13 +35,11 @@ public sealed class WordSavedFixtureTests
         Assert.Equal("Word headline – „Größe“ 37″", release.Headline);
         Assert.Equal("Sampletown, November 2026", release.Dateline);
         var lead = (ParagraphBlock)release.Body[0];
-        Assert.Contains(
-            lead.Content,
-            item => item is TextInline { Text: "bold", Marks: TextMarks.Bold }
+        Assert.Contains(lead.Content, item =>
+            item is TextInline { Text: "bold", Marks: TextMarks.Bold }
         );
-        Assert.Contains(
-            lead.Content,
-            item => item is TextInline { Text: "italic", Marks: TextMarks.Italic }
+        Assert.Contains(lead.Content, item =>
+            item is TextInline { Text: "italic", Marks: TextMarks.Italic }
         );
         var bullets = (ListBlock)release.Body[1];
         Assert.Equal(ListKind.Bullet, bullets.Kind);

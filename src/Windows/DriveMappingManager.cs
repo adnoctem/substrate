@@ -157,8 +157,8 @@ public sealed class DriveMappingManager
         CancellationToken cancellationToken = default
     )
     {
-        var mapping =
-            Get(driveLetter) ?? throw new IOException("Drive letter is not a mapped drive.");
+        var mapping = Get(driveLetter)
+            ?? throw new IOException("Drive letter is not a mapped drive.");
         var source = char.ToUpperInvariant(mapping.Directory.Value[0]);
         var label = string.IsNullOrEmpty(sourceLabel) ? mapping.SourceLabel : sourceLabel!;
 

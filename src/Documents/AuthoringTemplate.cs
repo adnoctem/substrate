@@ -282,8 +282,7 @@ public sealed class AuthoringTemplateBuilder
             )
         )
         {
-            var origin =
-                source.MainDocumentPart
+            var origin = source.MainDocumentPart
                 ?? throw new ArgumentException("The style source has no document part.");
 
             void Copy<T>(T? part, Func<T> create)
@@ -299,9 +298,8 @@ public sealed class AuthoringTemplateBuilder
             Copy(origin.StyleDefinitionsPart, () => main.AddNewPart<StyleDefinitionsPart>());
             Copy(origin.ThemePart, () => main.AddNewPart<ThemePart>());
             Copy(origin.FontTablePart, () => main.AddNewPart<FontTablePart>());
-            Copy(
-                origin.NumberingDefinitionsPart,
-                () => main.AddNewPart<NumberingDefinitionsPart>()
+            Copy(origin.NumberingDefinitionsPart, () =>
+                main.AddNewPart<NumberingDefinitionsPart>()
             );
 
             var sourceSection = origin

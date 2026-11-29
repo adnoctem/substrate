@@ -166,9 +166,8 @@ public sealed class Win32ProgramManagerTests
         if (Environment.Is64BitOperatingSystem)
             Assert.Contains(machine, root => root.View == RegistryView.Registry64);
 
-        Assert.Single(
-            manager.Locations,
-            root => root.Scope == ProgramRegistrationScope.CurrentUser
+        Assert.Single(manager.Locations, root =>
+            root.Scope == ProgramRegistrationScope.CurrentUser
         );
         Assert.DoesNotContain(
             typeof(Win32ProgramManager).Assembly.GetReferencedAssemblies(),

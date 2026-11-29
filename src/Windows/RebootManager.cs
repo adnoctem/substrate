@@ -118,37 +118,29 @@ public sealed class RebootManager
         const string update =
             @"SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update";
         Check(RebootIndicator.CBSRebootPending, () => Key(cbs + @"\RebootPending"));
-        Check(
-            RebootIndicator.CBSServicingState,
-            () =>
-                Value(cbs, "RebootInProgress")
-                || Value(cbs, "PackagesPending")
-                || Key(cbs + @"\RebootInProgress")
-                || Key(cbs + @"\PackagesPending")
+        Check(RebootIndicator.CBSServicingState, () =>
+            Value(cbs, "RebootInProgress")
+            || Value(cbs, "PackagesPending")
+            || Key(cbs + @"\RebootInProgress")
+            || Key(cbs + @"\PackagesPending")
         );
-        Check(
-            RebootIndicator.PendingFileRenameOperations,
-            () => Value(session, "PendingFileRenameOperations")
+        Check(RebootIndicator.PendingFileRenameOperations, () =>
+            Value(session, "PendingFileRenameOperations")
         );
-        Check(
-            RebootIndicator.PendingFileRenameOperations2,
-            () => Value(session, "PendingFileRenameOperations2")
+        Check(RebootIndicator.PendingFileRenameOperations2, () =>
+            Value(session, "PendingFileRenameOperations2")
         );
-        Check(
-            RebootIndicator.DVDRebootSignal,
-            () => Value(@"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce", "DVDRebootSignal")
+        Check(RebootIndicator.DVDRebootSignal, () =>
+            Value(@"SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce", "DVDRebootSignal")
         );
-        Check(
-            RebootIndicator.NetlogonJoin,
-            () => Value(netlogon, "JoinDomain") || Value(netlogon, "AvoidSpnSet")
+        Check(RebootIndicator.NetlogonJoin, () =>
+            Value(netlogon, "JoinDomain") || Value(netlogon, "AvoidSpnSet")
         );
-        Check(
-            RebootIndicator.WindowsUpdate,
-            () =>
-                Value(update, "RebootRequired")
-                || Value(update, "PostRebootReporting")
-                || Key(update + @"\RebootRequired")
-                || Key(update + @"\PostRebootReporting")
+        Check(RebootIndicator.WindowsUpdate, () =>
+            Value(update, "RebootRequired")
+            || Value(update, "PostRebootReporting")
+            || Key(update + @"\RebootRequired")
+            || Key(update + @"\PostRebootReporting")
         );
 
         using (var cim = CimSession.Create(null))
@@ -220,23 +212,20 @@ public sealed class RebootManager
                 );
             }
 
-            Check(
-                RebootIndicator.ComputerRename,
-                () =>
-                {
-                    const string names = @"HKLM\SYSTEM\CurrentControlSet\Control\ComputerName\";
-                    var active = registry
-                        .GetValue(RegistryPath.Parse(names + "ActiveComputerName"), "ComputerName")
-                        ?.GetString();
-                    var pending = registry
-                        .GetValue(RegistryPath.Parse(names + "ComputerName"), "ComputerName")
-                        ?.GetString();
+            Check(RebootIndicator.ComputerRename, () =>
+            {
+                const string names = @"HKLM\SYSTEM\CurrentControlSet\Control\ComputerName\";
+                var active = registry
+                    .GetValue(RegistryPath.Parse(names + "ActiveComputerName"), "ComputerName")
+                    ?.GetString();
+                var pending = registry
+                    .GetValue(RegistryPath.Parse(names + "ComputerName"), "ComputerName")
+                    ?.GetString();
 
-                    return !string.IsNullOrWhiteSpace(active)
-                        && !string.IsNullOrWhiteSpace(pending)
-                        && !string.Equals(active, pending, StringComparison.OrdinalIgnoreCase);
-                }
-            );
+                return !string.IsNullOrWhiteSpace(active)
+                    && !string.IsNullOrWhiteSpace(pending)
+                    && !string.Equals(active, pending, StringComparison.OrdinalIgnoreCase);
+            });
 
             try
             {

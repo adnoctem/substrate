@@ -46,11 +46,8 @@ public sealed class RestoreRegistrySettingStateCommand : RegistryCommand
         {
             var desired = Desired(setting, true);
             expected.TryGetValue(desired.Identity, out var expectedValue);
-            var result = new RegistryStateService(
-                SnapshotStore,
-                error =>
-                    !(error is PipelineStoppedException)
-                    && !(error is ActionPreferenceStopException)
+            var result = new RegistryStateService(SnapshotStore, error =>
+                !(error is PipelineStoppedException) && !(error is ActionPreferenceStopException)
             ).Restore(
                 desired,
                 MyInvocation.BoundParameters.ContainsKey("ExpectedState"),

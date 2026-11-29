@@ -17,9 +17,8 @@ public sealed class OfficeExclusionTests
         var product = Assert.Single(inventory.Products);
         Assert.NotNull(product.ExcludedApplications);
         Assert.Empty(product.ExcludedApplications!);
-        Assert.Contains(
-            product.Evidence,
-            value => value.StartsWith("ExcludeApp none:", StringComparison.Ordinal)
+        Assert.Contains(product.Evidence, value =>
+            value.StartsWith("ExcludeApp none:", StringComparison.Ordinal)
         );
     }
 
@@ -32,9 +31,8 @@ public sealed class OfficeExclusionTests
         );
         var product = Assert.Single(inventory.Products);
         Assert.Equal(new[] { "onedrive", "onenote" }, product.ExcludedApplications!);
-        Assert.Contains(
-            product.Evidence,
-            value => value.StartsWith("ExcludeApp from ", StringComparison.Ordinal)
+        Assert.Contains(product.Evidence, value =>
+            value.StartsWith("ExcludeApp from ", StringComparison.Ordinal)
         );
     }
 
@@ -47,9 +45,8 @@ public sealed class OfficeExclusionTests
         );
         var product = Assert.Single(inventory.Products);
         Assert.Null(product.ExcludedApplications);
-        Assert.Contains(
-            product.Evidence,
-            value => value.StartsWith("ExcludeApp unknown:", StringComparison.Ordinal)
+        Assert.Contains(product.Evidence, value =>
+            value.StartsWith("ExcludeApp unknown:", StringComparison.Ordinal)
         );
         Assert.Contains(
             "ExcludeApp",

@@ -190,9 +190,8 @@ public sealed class PressReleaseReaderTests
         var german = Release(properties: Metadata("de"));
         Assert.Equal("de", Valid(german).Language);
         var conflict = Read(german, "en");
-        Assert.Contains(
-            conflict.Diagnostics,
-            item => item.Code == DocumentDiagnosticCode.ConflictingMetadata
+        Assert.Contains(conflict.Diagnostics, item =>
+            item.Code == DocumentDiagnosticCode.ConflictingMetadata
         );
         Assert.Null(conflict.Release);
     }
@@ -1005,9 +1004,8 @@ public sealed class PressReleaseReaderTests
                 stream,
                 Schema.Content
             );
-            Assert.DoesNotContain(
-                extraction.Diagnostics,
-                item => item.Code == DocumentDiagnosticCode.UnsupportedDocumentType
+            Assert.DoesNotContain(extraction.Diagnostics, item =>
+                item.Code == DocumentDiagnosticCode.UnsupportedDocumentType
             );
         }
     }
@@ -1041,9 +1039,8 @@ public sealed class PressReleaseReaderTests
             Assert.False(second.Succeeded);
             Assert.Single(first.Release!.CompanyDescriptions);
             Assert.False(third.Succeeded);
-            Assert.Contains(
-                third.Diagnostics,
-                item => item.Code == DocumentDiagnosticCode.UnknownField
+            Assert.Contains(third.Diagnostics, item =>
+                item.Code == DocumentDiagnosticCode.UnknownField
             );
             Assert.Equal(before, new[] { Hash(valid), Hash(invalid) });
         }

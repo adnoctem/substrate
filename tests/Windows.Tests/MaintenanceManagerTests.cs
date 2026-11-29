@@ -56,9 +56,8 @@ public sealed class MaintenanceManagerTests
             reboot.Probes.Any(probe => probe.Status == RebootProbeStatus.Pending),
             reboot.IsPending
         );
-        Assert.All(
-            reboot.Probes.Where(probe => probe.Status == RebootProbeStatus.Failed),
-            probe => Assert.NotNull(probe.Error)
+        Assert.All(reboot.Probes.Where(probe => probe.Status == RebootProbeStatus.Failed), probe =>
+            Assert.NotNull(probe.Error)
         );
         var printers = await new DeviceManager().GetPrintersAsync(
             TimeSpan.FromSeconds(15),
@@ -73,9 +72,8 @@ public sealed class MaintenanceManagerTests
         var timeout = TimeSpan.FromSeconds(15);
         var services = new ServiceManager();
         var inventory = await services.GetServicesAsync(timeout);
-        Assert.Contains(
-            inventory,
-            item => string.Equals(item.Name, "RpcSs", StringComparison.OrdinalIgnoreCase)
+        Assert.Contains(inventory, item =>
+            string.Equals(item.Name, "RpcSs", StringComparison.OrdinalIgnoreCase)
         );
         Assert.Null(
             services.GetService(
@@ -87,23 +85,20 @@ public sealed class MaintenanceManagerTests
         var scheduled = await tasks.GetTasksAsync(timeout);
         Assert.All(scheduled, task => Assert.StartsWith("\\", task.FolderPath));
         Assert.Contains(scheduled, task => task.Actions.Count != 0);
-        Assert.All(
-            scheduled.SelectMany(task => task.Actions),
-            action => Assert.NotEmpty(action.Data.ClassName)
+        Assert.All(scheduled.SelectMany(task => task.Actions), action =>
+            Assert.NotEmpty(action.Data.ClassName)
         );
         var detached = await new CimManager().QueryAsync(
             @"root\cimv2",
             "SELECT Name FROM Win32_Service",
             timeout
         );
-        Assert.Contains(
-            detached,
-            record =>
-                string.Equals(
-                    record.GetValue("Name") as string,
-                    "RpcSs",
-                    StringComparison.OrdinalIgnoreCase
-                )
+        Assert.Contains(detached, record =>
+            string.Equals(
+                record.GetValue("Name") as string,
+                "RpcSs",
+                StringComparison.OrdinalIgnoreCase
+            )
         );
 
         using (var cancellation = new CancellationTokenSource())

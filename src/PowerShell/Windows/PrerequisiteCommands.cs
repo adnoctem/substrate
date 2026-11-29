@@ -231,8 +231,7 @@ public sealed class GetHostPrerequisiteReportCommand : SystemCommand
 
     private static object ReadArchitecture()
     {
-        var native =
-            Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432")
+        var native = Environment.GetEnvironmentVariable("PROCESSOR_ARCHITEW6432")
             ?? Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE");
 
         switch (native?.ToUpperInvariant())

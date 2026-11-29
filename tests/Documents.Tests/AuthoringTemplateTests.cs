@@ -289,9 +289,8 @@ public sealed class AuthoringTemplateTests
         )
         {
             var main = document.MainDocumentPart!;
-            Assert.Contains(
-                main.StyleDefinitionsPart!.Styles!.Elements<Style>(),
-                style => style.StyleId!.Value == "BoldParagraph"
+            Assert.Contains(main.StyleDefinitionsPart!.Styles!.Elements<Style>(), style =>
+                style.StyleId!.Value == "BoldParagraph"
             );
             Assert.Contains(
                 main.NumberingDefinitionsPart!.Numbering!.Elements<NumberingInstance>(),

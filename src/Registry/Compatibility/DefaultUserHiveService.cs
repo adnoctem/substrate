@@ -22,8 +22,7 @@ internal sealed class DefaultUserHiveService
         this.tool = tool;
         this.mounted = mounted;
         this.fileExists = fileExists ?? File.Exists;
-        this.reclaimHandles =
-            reclaimHandles
+        this.reclaimHandles = reclaimHandles
             ?? (
                 () =>
                 {

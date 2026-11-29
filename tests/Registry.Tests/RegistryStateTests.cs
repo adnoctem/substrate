@@ -65,17 +65,12 @@ public sealed class RegistryStateTests
     public void DetectsRaceAfterConfirmationWithoutWriting()
     {
         var store = new FakeStore(State("before"));
-        var result = new RegistryStateService(store).Restore(
-            State("after"),
-            false,
-            null,
-            (_, _) =>
-            {
-                store.Current = State("intervening");
+        var result = new RegistryStateService(store).Restore(State("after"), false, null, (_, _) =>
+        {
+            store.Current = State("intervening");
 
-                return true;
-            }
-        );
+            return true;
+        });
         Assert.Equal("Conflict", result.Status);
         Assert.Equal("intervening", result.After.Value);
         Assert.Equal(0, store.Writes);
@@ -85,11 +80,8 @@ public sealed class RegistryStateTests
     public void AlreadyCompliantDoesNotPromptOrRequireExpectedEntry()
     {
         var store = new FakeStore(State("same"));
-        var result = new RegistryStateService(store).Restore(
-            State("same"),
-            true,
-            null,
-            (_, _) => throw new Exception("Must not prompt")
+        var result = new RegistryStateService(store).Restore(State("same"), true, null, (_, _) =>
+            throw new Exception("Must not prompt")
         );
         Assert.Equal("AlreadyCompliant", result.Status);
         Assert.True(result.AlreadyCompliant);
@@ -100,11 +92,8 @@ public sealed class RegistryStateTests
     public void FailedVerificationCannotBeReportedAsRestored()
     {
         var store = new FakeStore(State("before")) { IgnoreWrite = true };
-        var result = new RegistryStateService(store).Restore(
-            State("after"),
-            false,
-            null,
-            (_, _) => true
+        var result = new RegistryStateService(store).Restore(State("after"), false, null, (_, _) =>
+            true
         );
         Assert.Equal("Failed", result.Status);
         Assert.Contains("verification failed", result.Error);
@@ -212,9 +201,8 @@ public sealed class RegistryStateTests
                 reference.Name!.Contains("PowerShell")
                 || reference.Name.Contains("Management.Automation")
         );
-        Assert.DoesNotContain(
-            typeof(RegistryStateService).Assembly.GetTypes(),
-            type => type.BaseType?.FullName == "System.Management.Automation.PSCmdlet"
+        Assert.DoesNotContain(typeof(RegistryStateService).Assembly.GetTypes(), type =>
+            type.BaseType?.FullName == "System.Management.Automation.PSCmdlet"
         );
     }
 

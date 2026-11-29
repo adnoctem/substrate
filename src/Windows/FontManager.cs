@@ -108,8 +108,7 @@ public sealed class FontManager
     )
     {
         cancellationToken.ThrowIfCancellationRequested();
-        var name =
-            GetDisplayName(source)
+        var name = GetDisplayName(source)
             ?? throw new InvalidOperationException("Could not derive a display name for the font.");
         var target = FileSystemPath.Parse(
             Path.Combine(

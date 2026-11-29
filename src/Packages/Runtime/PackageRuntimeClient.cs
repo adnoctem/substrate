@@ -14,8 +14,7 @@ internal sealed class PackageRuntimeClient
     private readonly FileSystemPath executable;
 
     internal PackageRuntimeClient(FileSystemPath? executable = null) =>
-        this.executable =
-            executable
+        this.executable = executable
             ?? FileSystemPath.Parse(
                 Path.Combine(
                     Path.GetDirectoryName(typeof(PackageRuntimeClient).Assembly.Location)!,

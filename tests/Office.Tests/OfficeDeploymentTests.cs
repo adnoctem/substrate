@@ -223,9 +223,8 @@ public sealed class OfficeDeploymentTests
         Assert.Equal(OfficeDeploymentState.Incomplete, plan.State);
         Assert.Contains("VerificationUnknown", plan.Blockers);
         Assert.DoesNotContain("RecoveryRequired", plan.Blockers);
-        Assert.Contains(
-            plan.Warnings,
-            warning => warning == "Verification cannot establish: ExcludeApp"
+        Assert.Contains(plan.Warnings, warning =>
+            warning == "Verification cannot establish: ExcludeApp"
         );
         var blocked = manager.Preview(plan, OfficeDeploymentAction.Install, Options);
         Assert.Equal(OfficeDeploymentStatus.Blocked, blocked.Status);

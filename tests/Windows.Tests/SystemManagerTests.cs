@@ -110,15 +110,12 @@ public sealed class SystemManagerTests
             disks.Disks.Count,
             disks.Disks.Select(disk => disk.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count()
         );
-        Assert.All(
-            disks.Disks,
-            disk =>
-            {
-                Assert.Equal(DriveType.Fixed, disk.DriveType);
-                Assert.True(disk.TotalBytes > 0);
-                Assert.InRange(disk.PercentFree, 0, 100);
-            }
-        );
+        Assert.All(disks.Disks, disk =>
+        {
+            Assert.Equal(DriveType.Fixed, disk.DriveType);
+            Assert.True(disk.TotalBytes > 0);
+            Assert.InRange(disk.PercentFree, 0, 100);
+        });
         var hostname = await manager.GetHostnameAsync(TimeSpan.FromSeconds(30));
         Assert.False(string.IsNullOrWhiteSpace(hostname.Hostname));
     }

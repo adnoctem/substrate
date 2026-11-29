@@ -440,8 +440,7 @@ public sealed partial class OdtTool
                         || status == 308
                     )
                     {
-                        var location =
-                            response.Headers.Location
+                        var location = response.Headers.Location
                             ?? throw new InvalidDataException(
                                 "Microsoft download redirect has no destination."
                             );

@@ -59,9 +59,8 @@ public sealed class SecurityEventCatalog
         if (json == null)
             throw new ArgumentNullException(nameof(json));
 
-        var rows =
-            (DefinitionData[]?)
-                new DataContractJsonSerializer(typeof(DefinitionData[])).ReadObject(json)
+        var rows = (DefinitionData[]?)
+            new DataContractJsonSerializer(typeof(DefinitionData[])).ReadObject(json)
             ?? throw new SerializationException("An array of event definitions is required.");
 
         return new SecurityEventCatalog(

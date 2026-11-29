@@ -257,10 +257,9 @@ public sealed class OfficeDeploymentResult
         if (!mask.HasValue)
             return null;
 
-        var type =
-            Type.GetType(
-                "System.Security.AccessControl.FileSystemRights, System.IO.FileSystem.AccessControl"
-            ) ?? Type.GetType("System.Security.AccessControl.FileSystemRights, mscorlib");
+        var type = Type.GetType(
+            "System.Security.AccessControl.FileSystemRights, System.IO.FileSystem.AccessControl"
+        ) ?? Type.GetType("System.Security.AccessControl.FileSystemRights, mscorlib");
 
         return type == null
             ? "0x"
