@@ -1,0 +1,61 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":enablePreCommit"
+  ],
+  "assignees": ["MVProwess"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "semanticCommitScope": "config",
+  "packageRules": [
+    {
+      "description": "Workflow actions, runners and tool versions set in workflows.",
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
+    },
+    {
+      "matchFileNames": ["src/**"],
+      "semanticCommitScope": "src"
+    },
+    {
+      "matchFileNames": ["tests/**"],
+      "semanticCommitScope": "tests"
+    },
+    {
+      "matchFileNames": ["global.json", ".config/dotnet-tools.json"],
+      "semanticCommitScope": "tools"
+    },
+    {
+      "description": "Stay on the .NET 10 LTS SDK; revisit with the next LTS.",
+      "matchDepNames": ["dotnet-sdk"],
+      "allowedVersions": "<11"
+    },
+    {
+      "description": "netstandard2.0 compiles against PowerShell 7.0-era contracts so older PowerShell 7 hosts can load the assemblies.",
+      "matchPackageNames": [
+        "System.DirectoryServices",
+        "System.Drawing.Common",
+        "System.Diagnostics.EventLog"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "The WinRT contract version sets the oldest Windows API surface the helper can use.",
+      "matchPackageNames": ["Microsoft.Windows.SDK.Contracts"],
+      "enabled": false
+    },
+    {
+      "description": "windows-2022 is the oldest supported image; windows-latest already covers the newest.",
+      "matchDatasources": ["github-runners"],
+      "matchDepNames": ["windows"],
+      "enabled": false
+    },
+    {
+      "description": "Release tooling only runs on publication; update it together and dry-run before merging.",
+      "matchDepNames": ["semantic-release", "cycjimmy/semantic-release-action"],
+      "groupName": "semantic-release"
+    }
+  ]
+}
