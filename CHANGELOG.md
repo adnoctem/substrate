@@ -1,3 +1,9 @@
+## [0.5.1](https://github.com/adnoctem/substrate/compare/v0.5.0...v0.5.1) (2026-11-29)
+
+### Bug Fixes
+
+- **src:** keep stop requests that arrive just before a process exits ([3ea8416](https://github.com/adnoctem/substrate/commit/3ea8416b1a321f49342e466dbb5761b05628afc6))
+
 ## [0.5.0](https://github.com/adnoctem/substrate/compare/v0.4.1...v0.5.0) (2026-11-20)
 
 ### Features
