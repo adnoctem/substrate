@@ -61,6 +61,11 @@
       "description": "Release tooling only runs on publication; update it together and dry-run before merging.",
       "matchDepNames": ["semantic-release", "cycjimmy/semantic-release-action"],
       "groupName": "semantic-release"
+    },
+    {
+      "description": "semantic-release 26 requires Node.js 26.13 or later, but semantic-release-action runs on node24.",
+      "matchDepNames": ["semantic-release"],
+      "allowedVersions": "<26"
     }
   ]
 }
