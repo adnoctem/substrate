@@ -10,7 +10,7 @@
   )
   Core          = @('New-OperationResult', 'Add-OperationResult', 'Write-OperationResultLog', 'Resolve-LongPath', 'New-OperationProgress', 'Write-OperationProgress')
   Diagnostics   = @('Get-ErrorTranslation', 'Write-Log', 'Invoke-SafeProcess')
-  Networking    = @('Test-IPv4Address', 'Test-IPv6Address', 'Test-RemoteHostReachability')
+  Networking    = @('Test-IPv4Address', 'Test-IPv6Address', 'Test-RemoteHostReachability', 'Save-VerifiedDownload')
   Directory     = @('Test-ADCredential', 'Get-ADAccountLockoutSource', 'Get-ADFSMORoleHolder')
   Firewall      = @('Enable-WSLFirewallRule', 'Disable-JetBrainsFirewallRule')
   Credentials   = @('Get-EncryptedCredentialFile', 'Get-CertificateInventory', 'Set-ScriptSignature')
