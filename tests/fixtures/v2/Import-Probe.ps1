@@ -4,7 +4,8 @@ param ([Parameter(Mandatory = $true)][string]$ModulePath)
 $ErrorActionPreference = 'Stop'
 $module = Import-Module $ModulePath -Force -PassThru
 
-if ($module.Name -ne 'AdNoctem.Substrate.PowerShell' -or $module.ExportedCommands.Count -ne 196) { throw 'Incremental package lost exports or module identity.' }
+if ($module.Name -ne 'AdNoctem.Substrate.PowerShell') { throw 'Incremental package lost module identity.' }
+& (Join-Path $PSScriptRoot 'ModuleCatalog-Probe.ps1') -Name @($module.ExportedCommands.Keys) -IncludeAlias
 
 foreach ($name in @('ConvertTo-RegistryProviderPath', 'Resolve-RegistryPath', 'New-OperationResult')) {
   $commands = @(Get-Command -Name $name -Module AdNoctem.Substrate.PowerShell -All)

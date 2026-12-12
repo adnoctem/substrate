@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 Import-Module $ModulePath -Force
 $commands = @(Get-Command -Module AdNoctem.Substrate.PowerShell -CommandType Function, Cmdlet)
 
-if ($commands.Count -ne 192) { throw "Unexpected command count: $($commands.Count)" }
+& (Join-Path $PSScriptRoot 'ModuleCatalog-Probe.ps1') -Name @($commands.Name)
 
 foreach ($command in $commands) {
   $command = Get-Command ("AdNoctem.Substrate.PowerShell\" + $command.Name)
