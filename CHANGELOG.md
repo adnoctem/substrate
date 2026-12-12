@@ -1,3 +1,12 @@
+## [0.5.2](https://github.com/adnoctem/substrate/compare/v0.5.1...v0.5.2) (2026-12-12)
+
+### Bug Fixes
+
+- **src:** adapt explicit registry operation outcomes ([126ee2a](https://github.com/adnoctem/substrate/commit/126ee2afe384598f8580cbec6c70e9f108b4ba90))
+- **src:** add throttled operation progress contexts ([f6ce103](https://github.com/adnoctem/substrate/commit/f6ce1033f4ddcff220416ecd7c23ac5370d40979))
+- **src:** expose verified downloads to PowerShell ([afc249d](https://github.com/adnoctem/substrate/commit/afc249d7025afc31a221809ef896a06ca4e021aa))
+- **tests:** validate module exports against ownership catalogs ([f2c26a1](https://github.com/adnoctem/substrate/commit/f2c26a18c3f647090647513496b2d16695ac34d8))
+
 ## [0.5.1](https://github.com/adnoctem/substrate/compare/v0.5.0...v0.5.1) (2026-11-29)
 
 ### Bug Fixes
