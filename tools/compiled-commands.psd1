@@ -6,7 +6,7 @@
     'Get-RegistryValue', 'Set-RegistryValue', 'Remove-RegistryValue',
     'Test-RegistryPath', 'Test-RegistryValue', 'Get-RegistryValueKind',
     'Mount-DefaultUserHive', 'Dismount-DefaultUserHive', 'Export-RegistryKey', 'Search-RegistryKey',
-    'Export-RegistrySettingState', 'ConvertTo-RegistrySettingResult'
+    'Export-RegistrySettingState', 'ConvertTo-RegistrySettingResult', 'ConvertTo-RegistryOperationResult'
   )
   Core          = @('New-OperationResult', 'Add-OperationResult', 'Write-OperationResultLog', 'Resolve-LongPath', 'New-OperationProgress', 'Write-OperationProgress')
   Diagnostics   = @('Get-ErrorTranslation', 'Write-Log', 'Invoke-SafeProcess')
