@@ -5,7 +5,7 @@
   },
   {
     "Name": "Pester",
-    "RequiredVersion": "6.2.0"
+    "RequiredVersion": "6.3.0"
   },
   {
     "Name": "PSScriptAnalyzer",
