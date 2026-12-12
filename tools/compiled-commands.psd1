@@ -8,7 +8,7 @@
     'Mount-DefaultUserHive', 'Dismount-DefaultUserHive', 'Export-RegistryKey', 'Search-RegistryKey',
     'Export-RegistrySettingState', 'ConvertTo-RegistrySettingResult'
   )
-  Core          = @('New-OperationResult', 'Add-OperationResult', 'Write-OperationResultLog', 'Resolve-LongPath')
+  Core          = @('New-OperationResult', 'Add-OperationResult', 'Write-OperationResultLog', 'Resolve-LongPath', 'New-OperationProgress', 'Write-OperationProgress')
   Diagnostics   = @('Get-ErrorTranslation', 'Write-Log', 'Invoke-SafeProcess')
   Networking    = @('Test-IPv4Address', 'Test-IPv6Address', 'Test-RemoteHostReachability')
   Directory     = @('Test-ADCredential', 'Get-ADAccountLockoutSource', 'Get-ADFSMORoleHolder')
