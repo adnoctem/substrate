@@ -36,8 +36,9 @@ results describe planned SetValue or RemoveValue actions as Skipped with
 Detail = DryRun.
 In normal mode the helper reads the registry after the
 script has run and marks each setting Completed when the target state is
-present, Removed when an undo removal target is absent, or Failed when the
-current state does not match the expected state.
+present, Removed when the selected target is null and the registry value is absent,
+or Failed when the current state differs. The selected target is Preferred on apply
+and Default on undo. Omit optional settings that the caller did not apply.
 
 This helper is intentionally conservative: it does not attempt to infer
 whether a Completed value was newly changed or already correct.

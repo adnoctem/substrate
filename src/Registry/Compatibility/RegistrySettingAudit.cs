@@ -28,7 +28,7 @@ internal sealed class RegistrySettingAudit
         Func<object?, string> display
     )
     {
-        var action = undo && target == null ? "RemoveValue" : "SetValue";
+        var action = target == null ? "RemoveValue" : "SetValue";
 
         if (dryRun)
             return new RegistrySettingAudit(action, "Skipped", "DryRun");
@@ -43,7 +43,11 @@ internal sealed class RegistrySettingAudit
 
         if (action == "RemoveValue")
             return exists()
-                ? new RegistrySettingAudit(action, "Failed", "Value still exists after undo.")
+                ? new RegistrySettingAudit(
+                    action,
+                    "Failed",
+                    undo ? "Value still exists after undo." : "Value still exists after removal."
+                )
                 : new RegistrySettingAudit(action, "Removed", description);
 
         if (!exists())

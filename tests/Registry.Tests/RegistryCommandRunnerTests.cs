@@ -159,6 +159,26 @@ public sealed class RegistryCommandRunnerTests
         Assert.Contains(initialCode == 0 ? "Unloaded" : "Investigate", logs[logs.Count - 1]);
     }
 
+    [Theory]
+    [InlineData(true, "Failed")]
+    [InlineData(false, "Removed")]
+    public void NullPreferredValueRequiresAbsence(bool exists, string status)
+    {
+        var result = RegistrySettingAudit.Inspect(
+            @"HKCU\Example",
+            null,
+            false,
+            false,
+            null,
+            () => true,
+            () => exists,
+            () => throw new InvalidOperationException("Removal verification only needs existence."),
+            _ => ""
+        );
+        Assert.Equal("RemoveValue", result.Action);
+        Assert.Equal(status, result.Status);
+    }
+
     private static void WithDirectory(Action<string> action)
     {
         var directory = Path.Combine(
