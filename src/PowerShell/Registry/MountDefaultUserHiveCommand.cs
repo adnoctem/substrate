@@ -24,11 +24,24 @@ public sealed class MountDefaultUserHiveCommand : RegistryProcessCommand
 
     protected override void BeginProcessing()
     {
-        if (!MyInvocation.BoundParameters.ContainsKey("HivePath"))
-            HivePath = Path.Combine(
-                Environment.GetEnvironmentVariable("SystemDrive")!,
-                @"Users\Default\NTUSER.DAT"
+        if (MyInvocation.BoundParameters.ContainsKey(nameof(HivePath)))
+            return;
+
+        var defaultProfile =
+            Microsoft.Win32.Registry.GetValue(
+                @"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList",
+                "Default",
+                null
+            ) as string;
+
+        if (string.IsNullOrWhiteSpace(defaultProfile))
+            defaultProfile = Path.Combine(
+                Path.GetPathRoot(Environment.SystemDirectory)!,
+                "Users",
+                "Default"
             );
+
+        HivePath = Path.Combine(defaultProfile!, "NTUSER.DAT");
     }
 
     protected override void ProcessRecord()

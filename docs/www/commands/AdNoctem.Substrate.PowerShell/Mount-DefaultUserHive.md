@@ -12,7 +12,7 @@ title: Mount-DefaultUserHive
 
 ## SYNOPSIS
 
-Loads C:\Users\Default\NTUSER.DAT into the registry under HKU\<MountName>.
+Loads the configured default profile's NTUSER.DAT into the registry under HKU\<MountName>.
 
 ## SYNTAX
 
@@ -75,11 +75,11 @@ HelpMessage: ""
 ### -HivePath
 
 Path to NTUSER.DAT.
-Defaults to C:\Users\Default\NTUSER.DAT.
+Defaults to NTUSER.DAT in the Windows default profile directory.
 
 ```yaml
 Type: System.String
-DefaultValue: (Join-Path $env:SystemDrive 'Users\Default\NTUSER.DAT')
+DefaultValue: Windows default profile hive
 SupportsWildcards: false
 Aliases: []
 ParameterSets:

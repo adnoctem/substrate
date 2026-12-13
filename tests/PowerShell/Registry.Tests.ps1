@@ -4,6 +4,19 @@
 Describe 'Compiled command contracts and registry compatibility' {
   BeforeAll { . (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'tools/probe.ps1') }
 
+  It 'previews the configured default hive from a non-root directory in <Engine>' -ForEach @(@{ Engine = 'powershell.exe' }, @{ Engine = 'pwsh' }) {
+    $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+    $stage = Join-Path $root 'build/module/AdNoctem.Substrate.PowerShell/AdNoctem.Substrate.PowerShell.psd1'
+    $probe = Join-Path $root 'tests/fixtures/v2/DefaultUserHivePath-Probe.ps1'
+    $profiles = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList'
+    $hive = Join-Path (Get-ItemPropertyValue -LiteralPath $profiles -Name Default) 'NTUSER.DAT'
+
+    $result = Invoke-SubstrateHostProbe -Engine $Engine -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'RemoteSigned', '-File', $probe, '-ModulePath', $stage)
+    $result.ExitCode | Should -Be 0 -Because $result.Output
+    $result.Output | Should -Match ([regex]::Escape($hive))
+    $result.Output | Should -Not -Match 'hive not found'
+  }
+
   It 'preserves parameter contracts and packages help in <Engine>' -ForEach @(@{ Engine = 'powershell.exe' }, @{ Engine = 'pwsh' }) {
     $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
     $probe = Join-Path $root 'tests/fixtures/v2/Registry-Contract.ps1'
