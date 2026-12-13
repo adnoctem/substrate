@@ -1,3 +1,10 @@
+## [0.5.3](https://github.com/adnoctem/substrate/compare/v0.5.2...v0.5.3) (2026-12-13)
+
+### Bug Fixes
+
+- **src:** audit absent registry values on apply ([f9dda45](https://github.com/adnoctem/substrate/commit/f9dda45c6e1d339621c50e80b79c767f72cdbe25))
+- **src:** resolve the configured default profile hive ([c242943](https://github.com/adnoctem/substrate/commit/c242943ba9593349b5def78c64ecea337b1f5b5d))
+
 ## [0.5.2](https://github.com/adnoctem/substrate/compare/v0.5.1...v0.5.2) (2026-12-12)
 
 ### Bug Fixes
