@@ -40,9 +40,10 @@ implementation changes, run the relevant MSBuild targets and finish with `Verify
 - Development scripts may use PowerShell 7 when declared with Requires. Keep runtime and development prerequisites distinct.
 - Keep repository filenames free of spaces; test whitespace paths using temporary fixtures.
 - Prefer focused functional tests for substantial behavior. Live administrative mutations belong on disposable or recoverable machines.
-- Conventional commits: `type(scope): summary`, with scopes `src|tools|tests|config|docs`. Types:
+- Conventional commits: `type(scope): summary`, with scopes `src|tools|tests|config|docs|port`. Types:
   `feat|fix|docs|refactor|test|chore|build|ci`. A body of at least 20 characters is required except for docs commits.
 - The module and domain packages are published as 0.x releases. Semantic-release supplies release versions to verification and staging. Retain the initial 0.1.0 bootstrap path for reuse, but leave it off for normal releases. Keep the 0.x guard until the stable API policy is reviewed.
+- Reserve `feat(port)` for compatible transfers of existing behavior into Substrate. This yields a patch during 0.x. Breaking changes still yield a minor release.
 - Publishing is explicitly gated. No pushing or publishing without user authorization.
 
 ## Security review rules

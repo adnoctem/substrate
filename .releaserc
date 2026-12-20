@@ -8,7 +8,10 @@
         "parserOpts": {
           "noteKeywords": ["BREAKING CHANGE", "BREAKING CHANGES", "BREAKING"]
         },
-        "releaseRules": [{ "breaking": true, "release": "minor" }]
+        "releaseRules": [
+          { "breaking": true, "release": "minor" },
+          { "type": "feat", "scope": "port", "release": "patch" }
+        ]
       }
     ],
     [

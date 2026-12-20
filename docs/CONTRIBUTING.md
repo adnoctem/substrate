@@ -91,7 +91,8 @@ to check transitive dependencies and helper deployment. These tests do not invok
 
 Semantic-release generates CHANGELOG.md from commits; do not maintain it by hand. It passes its selected version to `tools/release.ps1
 -Prepare`, which verifies and packages that version. Substrate's published release sequence began at 0.1.0; PSFoundation release tags
-were not imported. During 0.x development, features and breaking changes increment the minor version; fixes increment the patch version.
+were not imported. During 0.x development, fixes and compatible ports increment the patch version. Other features and all breaking
+changes increment the minor version. A release containing both kinds takes the higher increment.
 Ordinary documentation, refactoring and test commits do not trigger releases. The release script accepts only plain 0.x versions starting
 at 0.1.0, and semantic-release checks that policy before preparing files. Review both the breaking-change rule and version guard before
 graduating to 1.0.0. `main` and `next` retain their existing release-branch configuration; neither is a prerelease branch.
@@ -144,9 +145,13 @@ semantic-release had already created its tag. Scheduled upstream checks remain s
 ## Commit conventions
 
 Use `type(scope): summary` with an imperative, lowercase summary and no trailing period. Types: feat, fix, docs, refactor, test, chore,
-build, ci. Scopes: src, tools, tests, config, docs. Include a body of at least 20 characters, except for docs commits. Explain the problem,
+build, ci. Scopes: src, tools, tests, config, docs, port. Include a body of at least 20 characters, except for docs commits. Explain the problem,
 resulting behavior, and relevant validation. Use a BREAKING CHANGE footer for an intentional incompatible change. Under the current 0.x
 policy, that footer triggers a minor release; review the policy before adopting stable 1.0 versioning.
+
+Reserve `feat(port)` for moving an existing consumer implementation into Substrate while preserving its behavior and existing public
+contracts. Name the source in the commit body and cover the transferred behavior with tests. Use `feat(src)` for new capabilities.
+The port rule applies only to feature commits. Documentation and refactoring remain release-neutral, and a breaking change still wins.
 
 ## Live validation
 
