@@ -39,6 +39,27 @@ Describe 'Compiled command contracts and registry compatibility' {
     $observed = @{}
     foreach ($command in $after.Commands) { $observed[$command.Name] = $command }
 
+    # Preserve the entire original contract and allow exactly one optional named session.
+    $reboot = $before.Commands | Where-Object Name -EQ 'Test-PendingReboot'
+    $session = [pscustomobject][ordered]@{
+      Name             = 'Session'
+      Type             = 'System.Management.Automation.Runspaces.PSSession'
+      Aliases          = @()
+      Mandatory        = $false
+      Position         = [int]::MinValue
+      Pipeline         = $false
+      PropertyPipeline = $false
+      Remaining        = $false
+      Attributes       = @(
+        [pscustomobject][ordered]@{
+          Type   = 'System.Management.Automation.ValidateNotNullAttribute'
+          Values = [pscustomobject]@{}
+        }
+      )
+    }
+    $set = $reboot.ParameterSets[0]
+    $set.Parameters = @(($set.Parameters + $session) | Sort-Object Name)
+
     foreach ($command in $before.Commands) {
       if (-not $observed.ContainsKey($command.Name)) { $differences += $command.Name; continue }
       if (($command | ConvertTo-Json -Depth 35 -Compress) -cne ($observed[$command.Name] | ConvertTo-Json -Depth 35 -Compress)) { $differences += $command.Name }

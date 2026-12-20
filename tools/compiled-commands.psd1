@@ -13,7 +13,7 @@
   Networking    = @('Test-IPv4Address', 'Test-IPv6Address', 'Test-RemoteHostReachability', 'Save-VerifiedDownload')
   Directory     = @('Test-ADCredential', 'Get-ADAccountLockoutSource', 'Get-ADFSMORoleHolder')
   Firewall      = @('Enable-WSLFirewallRule', 'Disable-JetBrainsFirewallRule')
-  Credentials   = @('Get-EncryptedCredentialFile', 'Get-CertificateInventory', 'Set-ScriptSignature')
+  Credentials   = @('Get-EncryptedCredentialFile', 'Get-RedactedErrorMessage', 'Test-PasswordComposition', 'Get-CertificateInventory', 'Set-ScriptSignature')
   Maintenance   = @('Get-PSModule', 'Add-PSModule', 'Remove-PSModule')
   Prerequisites = @('Get-HostPrerequisiteReport', 'Find-ServiceAccountUsage', 'Test-PSWindowsUpdateAvailable')
   Ownership     = @('Set-RegistryOwner', 'Set-ItemOwner')

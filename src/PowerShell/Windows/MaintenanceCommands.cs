@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management.Automation;
+using System.Management.Automation.Runspaces;
 using AdNoctem.Substrate.IO;
 using AdNoctem.Substrate.PowerShell.Infrastructure;
 using AdNoctem.Substrate.Windows;
@@ -12,8 +13,21 @@ namespace AdNoctem.Substrate.PowerShell.Windows;
 [Cmdlet(VerbsDiagnostic.Test, "PendingReboot"), OutputType(typeof(PSObject))]
 public sealed class TestPendingRebootCommand : SystemCommand
 {
+    /// <summary>A borrowed session to one Windows host. An explicitly null session is invalid.</summary>
+    [Parameter, ValidateNotNull]
+    public PSSession? Session { get; set; }
+
     protected override void ProcessRecord()
     {
+        if (Session != null)
+        {
+            var pending = RemoteRebootProbe.Read(InvokeCommand, Session);
+            WriteObject(
+                SystemOutput.Object("PendingReboot", pending.Length != 0, "Indicators", pending)
+            );
+            return;
+        }
+
         var status = new RebootManager().GetStatus(InventoryTimeout, Cancellation);
 
         foreach (var probe in status.Probes.Where(probe => probe.Error != null))

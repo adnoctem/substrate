@@ -20,7 +20,7 @@ triggered.
 ### __AllParameterSets
 
 ```
-Test-PendingReboot [<CommonParameters>]
+Test-PendingReboot [-Session <PSSession>] [<CommonParameters>]
 ```
 
 ## ALIASES
@@ -43,11 +43,7 @@ reboot:
 9. Computer rename queued (ActiveComputerName differs from ComputerName)
 10. Win32_ComputerSystem.PendingSystemReboot
 
-No elevation required - all checks are read-only.
-Note: the ADDS
-provisioning scripts in winkit embed a self-contained copy of this
-indicator set for remote execution on freshly-provisioned targets that do
-not have AdNoctem.Substrate.PowerShell installed; keep the two in sync.
+The session check runs a read-only probe on the target using built-in Windows PowerShell commands. Only Boolean evidence is returned to the calling module. Substrate is required on the caller alone. The target must allow registry and CIM reads. Missing Configuration Manager infrastructure is optional. Failed reads, disconnected sessions and incomplete responses raise errors. Remote checks use CBS and Windows Update subkeys and ignore empty pending rename lists.
 
 ## EXAMPLES
 
@@ -59,7 +55,42 @@ Test-PendingReboot
 
 A machine without pending indicators returns PendingReboot = False and an empty Indicators collection.
 
+### Example 2
+
+```powershell
+$session = New-PSSession -ComputerName 'server01'
+try {
+  Test-PendingReboot -Session $session -ErrorAction Stop
+}
+finally {
+  Remove-PSSession -Session $session
+}
+```
+
+Check a newly provisioned server before proceeding with a role installation.
+
 ## PARAMETERS
+
+### -Session
+
+An open PSSession to a Windows target. The caller retains the session. Omit this parameter to check the local computer.
+
+```yaml
+Type: System.Management.Automation.Runspaces.PSSession
+DefaultValue: ""
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+  - Name: (All)
+    Position: Named
+    IsRequired: false
+    ValueFromPipeline: false
+    ValueFromPipelineByPropertyName: false
+    ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ""
+```
 
 ### CommonParameters
 
@@ -76,6 +107,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 
 ## NOTES
 
-Discovery includes CBS and Windows Update subkeys and invokes the SCCM static method directly, which can identify pending reboots missed by the predecessor. The compatibility object retains PendingReboot and Indicators; use the typed API when unavailable or failed probe evidence must be distinguished from a clear state.
+The result contains PendingReboot and Indicators. The local compatibility check writes probe failures to the verbose stream. Use RebootManager.GetStatus for detailed local evidence.
 
 ## RELATED LINKS
