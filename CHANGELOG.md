@@ -1,3 +1,9 @@
+## [0.5.4](https://github.com/adnoctem/substrate/compare/v0.5.3...v0.5.4) (2026-12-20)
+
+### Features
+
+- **port:** share remote reboot and secure input checks ([35161d8](https://github.com/adnoctem/substrate/commit/35161d828e77981d8336675e172451ef5c20c090))
+
 ## [0.5.3](https://github.com/adnoctem/substrate/compare/v0.5.2...v0.5.3) (2026-12-13)
 
 ### Bug Fixes
