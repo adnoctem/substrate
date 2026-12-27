@@ -1,3 +1,9 @@
+## [0.5.6](https://github.com/adnoctem/substrate/compare/v0.5.5...v0.5.6) (2026-12-27)
+
+### Bug Fixes
+
+- **src:** reject empty Outlook delivery store IDs ([c748bce](https://github.com/adnoctem/substrate/commit/c748bcefa7bcedf060f3da74a2daa1b6935674d5))
+
 ## [0.5.5](https://github.com/adnoctem/substrate/compare/v0.5.4...v0.5.5) (2026-12-27)
 
 ### Bug Fixes
