@@ -31,6 +31,8 @@ None.
 Returns one plain record per store: display name, StoreID, file path, backing file format, Availability, raw
 OlExchangeStoreType with its label, file size, and the display names of the accounts that deliver new mail there.
 Delivery is correlated by StoreID, because two data files can share a display name.
+DeliveredFrom can include inferred destinations. Check DeliveryStoreSource on Get-OutlookAccount before removing a store.
+If the direct read fails, a unique profile record and store match takes precedence over the profile default.
 
 Availability is Available or Unavailable. When one store or account cannot be read, the remaining ones are still
 returned. An unavailable store keeps any readable evidence, leaves unreadable identity fields empty, and never
@@ -45,9 +47,9 @@ extension nor the Exchange store type distinguishes it from an ordinary local da
 olNotExchange (3) is the only value that proves a store is not served by Exchange. A store whose type the provider
 does not report counts as Exchange-backed, and Evidence says so.
 
-Only store and account properties are read. No folder is opened, no item is touched, and no COM reference is
-retained. Size is a convenience: an absent or unreadable file reports none rather than failing the read, and
-Outlook holding the file open does not prevent the length read.
+The inventory also reads the default Inbox's StoreID and the current user's MAPI records for the connected profile.
+No folder is enumerated, no item is touched, and no COM reference is retained. SizeBytes is null for an unavailable
+store or an absent or unreadable file. Outlook holding the file open does not prevent the length read.
 
 ## EXAMPLES
 

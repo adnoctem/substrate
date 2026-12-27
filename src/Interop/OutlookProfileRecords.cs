@@ -11,7 +11,10 @@ namespace AdNoctem.Substrate.Interop;
 /// </summary>
 internal sealed class OutlookProfileRecords
 {
-    /// <summary>Profiles of Outlook 2007 and 2010, which are the clients without Account.DeliveryStore.</summary>
+    /// <summary>
+    /// Outlook 2007 and 2010 keep profiles under the current user's Windows Messaging Subsystem key.
+    /// Outlook 2007 needs these records because it lacks Account.DeliveryStore.
+    /// </summary>
     internal const string ProfilesKey =
         @"Software\Microsoft\Windows NT\CurrentVersion\Windows Messaging Subsystem\Profiles";
 

@@ -31,22 +31,27 @@ None.
 Returns one plain record per account: display name, SMTP address, user name, raw OlAccountType with its label,
 and the StoreID, display name, and file path of its delivery store.
 
-Delivery store identity is the fact that decides whether removing an account destroys another account's mail.
-A POP or IMAP account can deliver into an Exchange mailbox, whose OST cannot be opened without that account.
+A POP or IMAP account can deliver into an Exchange mailbox. Once you remove the Exchange account, you can no longer
+open its OST. Any mail or changes that have not yet synchronized to the server are lost.
 
-DeliveryStoreSource states how that identity was established, because the two routes do not carry the same weight:
+Account.DeliveryStore was added in Outlook 2010. On Outlook 2007 the read fails for every account. The same fallbacks
+apply on any version when the direct read fails. Since v0.5.0, DeliveryStoreSource follows this order.
 
-- Account — read from the account itself. Authoritative, and the only source on Outlook 2010 and later.
-- ProfileDefault — the account could not be read, so the store is the profile's default delivery store, resolved
-  through the Inbox it owns. Account.DeliveryStore was added in Outlook 2010; below it no account reports delivery,
-  and the default is where new mail lands unless that account carries an override. A client that cannot report
-  delivery cannot report the override either, so IsDeliveryStoreInferred is true and the value needs confirming in
-  Account Settings before anything is removed.
-- Unresolved — neither route answered. The delivery fields stay empty.
+- Account. Outlook supplies the delivery store, its StoreID and its display name. A FilePath error does not change this
+  result. If Outlook returns a null store, delivery stays Unresolved and the inventory skips both fallbacks.
+- ProfileRecord. If reading the store, its ID or its name fails, the inventory checks the connected profile.
+  Exactly one account record with a binary Delivery Store EntryID must match the account display name.
+  The entry ID must match exactly one listed StoreID.
+- ProfileDefault. If there is no unique match, the inventory uses the default Inbox's nonempty StoreID.
+  Only this source sets IsDeliveryStoreInferred to true. A per-account override can go undetected.
+- Unresolved. The delivery fields stay empty when both fallbacks fail or the account itself is unreadable.
+
+Check Evidence and confirm inferred or unresolved destinations in Account Settings before removing anything.
 
 IsServerSynchronized marks providers whose folders mirror server state, so a local removal can reach the server
-and other clients. MayDeferItemBodies marks providers that can leave an item as a header-only stub: Outlook 2007
-backs an IMAP account with a PST, so a file extension cannot establish this and the owning account must.
+and other clients. MayDeferItemBodies marks providers that can leave an item as a header-only stub. Outlook 2007
+backs an IMAP account with a PST, so a file extension alone cannot tell you whether the body has downloaded.
+Check DownloadState before moving an item. Moving a header alone can delete the server copy without downloading the body.
 
 No item is touched, no folder is enumerated, and no COM reference is retained. This stays readable on Outlook 2007
 Exchange and OST profiles, where standard folder identity resolution is not.
@@ -56,8 +61,8 @@ its StoreID is taken. MAPIFolder.StoreID has been readable since Outlook 2000, s
 Account.DeliveryStore does not exist. The folder is not enumerated and no item is reached through it.
 
 Unreadable optional properties are reported in Evidence and as verbose records rather than failing the read.
-An account that reports no delivery store leaves the delivery fields empty, and so does a profile whose default
-store cannot be read. Nothing is reported without a source that names where it came from.
+The inventory also checks the current user's MAPI records for the connected profile. A matching record can identify
+the delivery store even when the default Inbox cannot be read.
 
 ## EXAMPLES
 

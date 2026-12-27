@@ -37,8 +37,9 @@ public enum OutlookStoreAvailability
 }
 
 /// <summary>
-/// Where an account's delivery store came from. Account.DeliveryStore was added in Outlook 2010; below it the profile
-/// default is the only documented answer, so a report has to say which of the two it is holding.
+/// Where an account's delivery store came from. Account.DeliveryStore was added in Outlook 2010.
+/// On Outlook 2007 the read fails for every account. If the direct store read fails, a unique profile record and store match
+/// takes precedence over the default Inbox's store. A null delivery store stays unresolved.
 /// </summary>
 public enum OutlookDeliveryStoreSource
 {
@@ -67,18 +68,18 @@ public sealed class OutlookAccountInfo
     public string DeliveryStoreName { get; }
     public string DeliveryFilePath { get; }
 
-    /// <summary>Which route established the delivery store: the account, the profile default, or neither.</summary>
+    /// <summary>Identifies the account, profile record or profile default as the source, or reports unresolved delivery.</summary>
     public OutlookDeliveryStoreSource DeliveryStoreSource { get; }
     public string DeliveryStoreSourceName { get; }
 
     /// <summary>
-    /// The store was not read from the account. It is the profile default, which is where an account delivers unless it
-    /// carries an override, and a client that cannot report delivery cannot report the override either.
+    /// Only the profile default is inferred. It can miss a per-account override when the account read fails
+    /// and no profile record uniquely identifies a store.
     /// </summary>
     public bool IsDeliveryStoreInferred =>
         DeliveryStoreSource == OutlookDeliveryStoreSource.ProfileDefault;
 
-    /// <summary>Provider errors met while reading this account. Empty when every property was readable.</summary>
+    /// <summary>Provider errors and the reasons for missing or substituted delivery details.</summary>
     public string Evidence { get; }
 
     /// <summary>Folders mirror server state, so local removals can reach the server and other clients.</summary>
@@ -173,7 +174,7 @@ public sealed class OutlookStoreInfo
     /// <summary>File length in bytes, or null when the file is absent or unreadable. Outlook holding it open does not prevent the read.</summary>
     public long? SizeBytes { get; }
 
-    /// <summary>Display names of the accounts that deliver new mail here. Correlated by StoreID, because display names repeat.</summary>
+    /// <summary>Account display names, including inferred deliveries. Correlated by StoreID because display names repeat.</summary>
     public IReadOnlyList<string> DeliveredFrom { get; }
 
     /// <summary>olNotExchange (3) is the only value that proves a store is not served by Exchange. An unreported type counts as Exchange-backed.</summary>
@@ -301,7 +302,7 @@ public sealed partial class OutlookManager
         internal bool Available = true;
     }
 
-    /// <summary>The store new mail is delivered into by default, used where an account cannot report its own.</summary>
+    /// <summary>Default Inbox store used when the account read fails and no profile record uniquely identifies a store.</summary>
     private sealed class DeliveryFacts
     {
         internal string StoreId = "";
@@ -363,7 +364,7 @@ public sealed partial class OutlookManager
 
     /// <summary>
     /// The account records of the connected profile. Namespace.CurrentProfileName is readable on every client the fleet
-    /// runs; the records are only consulted where an account cannot report its own delivery store.
+    /// runs. Read the records once so accounts with a failed delivery store read can still use their own overrides.
     /// </summary>
     private static OutlookProfileRecords ReadProfileRecords(object session)
     {
