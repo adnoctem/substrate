@@ -1,3 +1,9 @@
+## [0.5.5](https://github.com/adnoctem/substrate/compare/v0.5.4...v0.5.5) (2026-12-27)
+
+### Bug Fixes
+
+- **src:** use the recorded journal root when resuming Office ([8dd147b](https://github.com/adnoctem/substrate/commit/8dd147b65abc8ebf5233dbff4e37261a69259e97))
+
 ## [0.5.4](https://github.com/adnoctem/substrate/compare/v0.5.3...v0.5.4) (2026-12-20)
 
 ### Features
