@@ -16,6 +16,17 @@ with an additional .NET Framework 4.8 build for some domains.
 
 These upgrades have not been verified on a live installation.
 
+## From v0.5.5 to v0.5.6
+
+**PowerShell and C#** - If you use `Get-OutlookAccount`, `Get-OutlookStore` or `OutlookManager.GetProfileInventory`,
+check the delivery store again before removing an account or data file. An empty recorded ID can no longer match an
+unavailable store with an empty ID. In that case, `DeliveryStoreSource` changes from `ProfileRecord` to `ProfileDefault`
+or `Unresolved`. Confirm the destination in Account Settings before proceeding.
+
+If you parse `Evidence`, update checks for duplicate store IDs and inferred delivery. Account evidence now distinguishes
+multiple matches from a missing store. The store warning applies only to inferred destinations. Use `DeliveryStoreSource`
+and `IsDeliveryStoreInferred` to identify those accounts.
+
 ## From v0.5.4 to v0.5.5
 
 **PowerShell** - v0.5.5 fixes the missing journal path in `Resume-OfficeInstallation` and `Resume-OfficeMigration`.

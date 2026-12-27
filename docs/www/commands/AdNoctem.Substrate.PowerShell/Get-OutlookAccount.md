@@ -41,7 +41,8 @@ apply on any version when the direct read fails. Since v0.5.0, DeliveryStoreSour
   result. If Outlook returns a null store, delivery stays Unresolved and the inventory skips both fallbacks.
 - ProfileRecord. If reading the store, its ID or its name fails, the inventory checks the connected profile.
   Exactly one account record with a binary Delivery Store EntryID must match the account display name.
-  The entry ID must match exactly one listed StoreID.
+  A record with an empty ID still counts when checking for duplicate names.
+  The entry ID must be nonempty and match exactly one listed StoreID.
 - ProfileDefault. If there is no unique match, the inventory uses the default Inbox's nonempty StoreID.
   Only this source sets IsDeliveryStoreInferred to true. A per-account override can go undetected.
 - Unresolved. The delivery fields stay empty when both fallbacks fail or the account itself is unreadable.

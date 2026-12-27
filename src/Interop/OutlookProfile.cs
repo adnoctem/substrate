@@ -663,6 +663,11 @@ public sealed partial class OutlookManager
                     "Delivery is read from the profile's record for this account."
                 );
             }
+            else if (recordedStores.Count > 1)
+                evidence = Append(
+                    evidence,
+                    "The recorded delivery store ID matches more than one data file in the profile."
+                );
             else if (recorded != null)
                 evidence = Append(
                     evidence,
@@ -774,7 +779,7 @@ public sealed partial class OutlookManager
                 if (delivering.Any(account => account.IsDeliveryStoreInferred))
                     evidence = Append(
                         evidence,
-                        "Delivery is taken from the profile default; this client reports no per-account delivery store, so an account re-pointed elsewhere would still be listed here."
+                        "Delivery is taken from the profile default for at least one account. An inferred destination can miss a per-account override."
                     );
 
                 if (!exchangeBacked && format != OutlookDataFileFormat.Ost && synchronizing == null)

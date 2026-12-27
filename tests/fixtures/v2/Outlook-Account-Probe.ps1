@@ -70,7 +70,7 @@ function Add-SyntheticRecord {
   $path = Join-Path $accountsKey $Key
   $null = New-Item -Path $path -Force
   $nameBytes = [Text.Encoding]::Unicode.GetBytes($Name + [char]0)
-  $entryBytes = [byte[]]($EntryId -split '(..)' | Where-Object { $_ } | ForEach-Object { [Convert]::ToByte($_, 16) })
+  $entryBytes = [byte[]]@($EntryId -split '(..)' | Where-Object { $_ } | ForEach-Object { [Convert]::ToByte($_, 16) })
   $null = New-ItemProperty -Path $path -Name 'Account Name' -PropertyType Binary -Value $nameBytes
   $null = New-ItemProperty -Path $path -Name 'Delivery Store EntryID' -PropertyType Binary -Value $entryBytes
 }
@@ -83,9 +83,13 @@ try {
   $recordedExchange.ExchangeStoreType = 0
   $recordedLocal = $recorded.AddExisting((Join-Path $directory 'recorded-local.pst'), 'B1B1B1B1')
   $recordedLocal.DisplayName = 'Personal Folders'
+  $placeholder = $recorded.AddExisting((Join-Path $directory 'unavailable.pst'), 'unavailable')
+  $placeholder.HideIdentity = $true
+  $null = $recorded.AddExisting((Join-Path $directory 'first.pst'), 'D3D3D3D3')
+  $null = $recorded.AddExisting((Join-Path $directory 'second.pst'), 'D3D3D3D3')
 
-  foreach ($pair in @(@('pop@recorded.test', 2), @('twin@recorded.test', 2), @('twin@recorded.test', 2), @('unknown@recorded.test', 2))) {
-    $added = $recorded.AddAccount($pair[0], $pair[1], $null)
+  foreach ($name in 'pop', 'twin', 'twin', 'unknown', 'empty', 'duplicate', 'shared') {
+    $added = $recorded.AddAccount("$name@recorded.test", 2, $null)
     $added.HideDeliveryStore = $true
   }
 
@@ -93,6 +97,10 @@ try {
   Add-SyntheticRecord -Key '00000003' -Name 'twin@recorded.test' -EntryId 'B1B1B1B1'
   Add-SyntheticRecord -Key '00000004' -Name 'twin@recorded.test' -EntryId 'A0A0A0A0'
   Add-SyntheticRecord -Key '00000005' -Name 'unknown@recorded.test' -EntryId 'C2C2C2C2'
+  Add-SyntheticRecord -Key '00000006' -Name 'empty@recorded.test' -EntryId ''
+  Add-SyntheticRecord -Key '00000007' -Name 'duplicate@recorded.test' -EntryId 'D3D3D3D3'
+  Add-SyntheticRecord -Key '00000008' -Name 'shared@recorded.test' -EntryId ''
+  Add-SyntheticRecord -Key '00000009' -Name 'shared@recorded.test' -EntryId 'B1B1B1B1'
 
   [Environment]::SetEnvironmentVariable('SUBSTRATE_OUTLOOK_PROFILES_KEY', $profilesKey)
   $recordedAccounts = @(Get-OutlookAccount -Namespace $recorded)
@@ -126,6 +134,10 @@ try {
     RecordedPop    = @($recordedAccounts | Where-Object DisplayName -EQ 'pop@recorded.test')[0]
     RecordedTwins  = @($recordedAccounts | Where-Object DisplayName -EQ 'twin@recorded.test')
     RecordedOrphan = @($recordedAccounts | Where-Object DisplayName -EQ 'unknown@recorded.test')[0]
+    EmptyRecord    = @($recordedAccounts | Where-Object DisplayName -EQ 'empty@recorded.test')[0]
+    DuplicateStore = @($recordedAccounts | Where-Object DisplayName -EQ 'duplicate@recorded.test')[0]
+    SharedName     = @($recordedAccounts | Where-Object DisplayName -EQ 'shared@recorded.test')[0]
+    Placeholder    = @($recordedStores | Where-Object IsAvailable -EQ $false)[0]
     RecordedLocal  = @($recordedStores | Where-Object StoreID -EQ 'B1B1B1B1')[0]
     RecordedOst    = @($recordedStores | Where-Object StoreID -EQ 'A0A0A0A0')[0]
   }

@@ -38,7 +38,8 @@ Check `DeliveryStoreSource` on each account. Since v0.5.0, Substrate uses these 
    fails, the source stays `Account`. If Outlook explicitly returns a null store, the result is `Unresolved` and the search stops.
 2. `ProfileRecord`. If reading the store, its ID or its name throws an error, Substrate checks the account's profile record.
    Substrate considers records with a binary `Delivery Store EntryID`. Exactly one must have an `Account Name` that matches
-   the account's display name. Its entry ID in hexadecimal must match exactly one listed `StoreID`. Both comparisons ignore case.
+   the account's display name. A record with an empty ID still counts when checking for duplicate names.
+   The entry ID must be nonempty and match exactly one listed `StoreID` in hexadecimal. Both comparisons ignore case.
 3. `ProfileDefault`. Without a unique record and store match, Substrate uses the default Inbox's `StoreID` if it is nonempty.
    The store name and path can be empty if the inventory has no matching store.
 4. `Unresolved`. If neither fallback works, the delivery fields stay empty. An unreadable account also gives this result.

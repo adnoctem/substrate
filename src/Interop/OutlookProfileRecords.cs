@@ -41,8 +41,8 @@ internal sealed class OutlookProfileRecords
         );
 
     /// <summary>
-    /// The recorded delivery store entry ID as uppercase hex, or null when the profile has no record for the account
-    /// or more than one account record carries the same name.
+    /// The recorded delivery store entry ID as uppercase hex. Returns null for a missing record, an empty ID
+    /// or a name shared by multiple records.
     /// </summary>
     internal string? DeliveryEntryId(string accountName)
     {
@@ -88,8 +88,9 @@ internal sealed class OutlookProfileRecords
                 )
                     continue;
 
-                // A name recorded twice cannot say which record belongs to which account.
-                result[name] = result.ContainsKey(name) ? null : Hex(entryId);
+                // An empty ID cannot identify a store, but the name still makes a second record ambiguous.
+                result[name] =
+                    entryId.Length == 0 || result.ContainsKey(name) ? null : Hex(entryId);
             }
         }
         catch (Exception error)
