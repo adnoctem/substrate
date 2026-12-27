@@ -74,7 +74,7 @@ Some PSFoundation names intentionally remain as public compatibility identifiers
 - `PSFoundation.RegistryPolicy.Entry` and `PSFoundation.RegistryPolicy.RawEntry`, plus the Outlook context type tag.
 
 These are public type names, not machine paths. Runtime-only mutex and cancellation-event names use the winkit prefix.
-Machines upgraded from an earlier layout must run `scripts\Maintenance\Repair-LegacyPaths.ps1` once before using this version.
+For changes to paths between Substrate releases, see the [upgrade guide](UPGRADING.md#from-v03-to-v04).
 
 ## Evidence and its limits
 

@@ -138,7 +138,8 @@ accepted only as `SecureString` and materialized in protected temporary XML for 
 erasure of storage and redaction of ODT's own logs cannot be guaranteed. Cleanup failures retain the original error and report protected
 residue.
 
-Machines upgraded from an earlier layout must run `scripts\Maintenance\Repair-LegacyPaths.ps1` once before using this version.
+If you have journals or media from v0.3 or earlier, see the
+[Substrate upgrade guide](https://github.com/adnoctem/substrate/blob/main/docs/UPGRADING.md#from-v03-to-v04).
 
 ```powershell
 $recovery = Get-OfficeDeploymentRecovery -RunId $result.RunId

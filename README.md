@@ -55,7 +55,8 @@ Import-Module AdNoctem.Substrate.PowerShell -RequiredVersion 0.2.1
 ```
 
 For .NET applications, reference the domain packages you need from NuGet; see [Using the .NET libraries](docs/www/guides/libraries.md).
-Review the [release notes][github_releases] before changing a pinned version. Published packages do not require building this repository.
+Check the [upgrade guide][upgrading] and [release notes][github_releases] before changing a pinned version.
+Published packages do not require building this repository.
 
 ## Development
 
@@ -96,6 +97,7 @@ _Assets provided by:_ **[Microsoft Corporation][microsoft]**
 
 [license]: LICENSE
 [contributing]: docs/CONTRIBUTING.md
+[upgrading]: docs/UPGRADING.md
 [authors]: .github/AUTHORS
 [owners]: .github/CODEOWNERS
 

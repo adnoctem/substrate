@@ -71,6 +71,9 @@ When changing commands, update the owning catalog, implement the adapter, run Up
 non-obvious defaults, exceptions, ownership, platform requirements, and cancellation behavior documented. Prefer representative examples and
 focused functional tests to repetitive property documentation and implementation-mirroring tests.
 
+For a breaking change, add a section to the [upgrade guide](UPGRADING.md) in the same commit. Identify affected PowerShell and
+C# callers, what they must change, how to check the result, and when to stop.
+
 ## Packaging and releases
 
 Import the staged module in a fresh process:
