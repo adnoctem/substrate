@@ -16,6 +16,27 @@ with an additional .NET Framework 4.8 build for some domains.
 
 These upgrades have not been verified on a live installation.
 
+## From v0.5.4 to v0.5.5
+
+**PowerShell** - v0.5.5 fixes the missing journal path in `Resume-OfficeInstallation` and `Resume-OfficeMigration`.
+If a run is pending, leave its journal in place. In a fresh session with v0.5.5, use the original run ID and journal
+directory on the same machine. For an installation, supply the path to the Office Deployment Tool (ODT) and preview
+the remaining work.
+
+```powershell
+$recovery = Get-OfficeDeploymentRecovery -RunId $runId -LogRoot $originalLogRoot
+$recovery | Resume-OfficeInstallation -OdtPath $odtPath -WhatIf
+```
+
+For a migration, use `Resume-OfficeMigration` instead. Review the plan, especially any remaining removals.
+Only repeat without `-WhatIf` if the status is `Preview` and the scope is correct. Stop if validation fails or
+the operation is blocked. A completed run needs no replay.
+
+In offline simulations, the recovery manager resumed schema-1 journals from v0.3.2 and v0.5.4 for an installation
+interrupted during media staging and a migration interrupted after confirmed removal. Both used matching synthetic
+media and inventory. For media prepared before v0.4, check the [manifest name](#update-paths-and-names).
+Recovery cannot replay an uncertain installer phase or resume a schema-2 pilot journal.
+
 ## From v0.5.2 to v0.5.3
 
 **PowerShell** - If you omit `-HivePath` on `Mount-DefaultUserHive`, check the `Default` value under
@@ -67,12 +88,13 @@ If you copy module files individually, update your file list or replace the whol
 ### Check Office recovery before moving files
 
 **PowerShell and C#** - Finish active Office deployments before switching versions. Old and new processes use different
-mutex names and can run concurrently. Stop if a journal is unreadable or a run is unfinished. Keep its original paths intact.
+mutex names and can run concurrently. Leave journals in place if any are unreadable or a run is unfinished.
 
-**PowerShell** - Resolve pending runs with the original version before upgrading. In v0.4.0 through v0.5.4,
+**PowerShell** - In v0.4.0 through v0.5.4,
 `Resume-OfficeInstallation` and `Resume-OfficeMigration` can fail with `A filesystem path is required.` even with `-WhatIf`.
-They do not pass the recovery object's `LogRoot` to the underlying operation. Do not use `Move-OfficeRecovery` to relocate
-a pending run. It retires the journal permanently.
+They do not pass the recovery object's `LogRoot` to the underlying operation. For a pending run, use the
+[v0.5.5 recovery steps](#from-v054-to-v055). Do not use `Move-OfficeRecovery` to relocate a pending run.
+That command permanently retires the journal.
 
 ### Update paths and names
 

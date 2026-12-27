@@ -4,6 +4,20 @@
 Describe 'C# Office assessment compatibility' {
   BeforeAll { . (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'tools/probe.ps1') }
 
+  It 'reopens the supplied journal root for preview and confirmation of <Command> in <Engine>' -ForEach @(
+    foreach ($engine in 'powershell.exe', 'pwsh') {
+      foreach ($command in 'Resume-OfficeInstallation', 'Resume-OfficeMigration') {
+        @{ Engine = $engine; Command = $command }
+      }
+    }
+  ) {
+    $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+    $module = Join-Path $root 'build/module/AdNoctem.Substrate.PowerShell/AdNoctem.Substrate.PowerShell.psd1'
+    $probe = Join-Path $root 'tests/fixtures/v2/Office-Resume-Probe.ps1'
+    $result = Invoke-SubstrateHostProbe -Engine $Engine -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $probe, '-ModulePath', $module, '-Command', $Command)
+    $result.ExitCode | Should -Be 0 -Because $result.Output
+  }
+
   It 'preserves target and evidence reports in <Engine>' -ForEach @(@{ Engine = 'powershell.exe' }, @{ Engine = 'pwsh' }) {
     $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
     $reports = Join-Path $root 'build/test-results/office'
